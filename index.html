@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Shruti: a date in Rome</title>
+<meta name="claude:search" content="An animated, interactive date invitation set in Rome with music. The viewer opens it with a tap, answers a playful yes or no question, picks a dinner, movie night or stargazing date, then watches a short illustrated story with two people at Roman landmarks like the Trevi Fountain, Colosseum and Spanish Steps. Romantic night-sky look with floating hearts and confetti.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#120f2e}
+a{color:#ffb3c4}a:hover{color:#ffd6df}
+@keyframes rise{from{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}to{transform:translateY(-110vh) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(.97)}45%{transform:scale(1.08)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}}
+@keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,107,139,.55)}50%{box-shadow:0 0 0 18px rgba(255,107,139,0)}}
+@keyframes swing{from{transform:rotate(15deg)}to{transform:rotate(-15deg)}}
+@keyframes bob{to{transform:translateY(-3px)}}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes scroll{to{transform:translateX(-800px)}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-70px)}}
+@keyframes flicker{0%,100%{transform:scale(1,1)}50%{transform:scale(.85,1.15)}}
+@keyframes steam{from{transform:translateY(0);opacity:0}30%{opacity:.7}to{transform:translateY(-30px);opacity:0}}
+@keyframes clinkL{0%,30%,100%{transform:translateX(0) rotate(0)}45%,58%{transform:translateX(15px) rotate(12deg)}}
+@keyframes clinkR{0%,30%,100%{transform:translateX(0) rotate(0)}45%,58%{transform:translateX(-15px) rotate(-12deg)}}
+@keyframes noteUp{from{transform:translate(0,0);opacity:0}20%{opacity:1}to{transform:translate(24px,-90px);opacity:0}}
+@keyframes burst{0%{transform:scale(0);opacity:1}70%{opacity:1}100%{transform:scale(1.2);opacity:0}}
+@keyframes hrise{0%{transform:translateY(10px) scale(.8);opacity:0}30%{opacity:1}100%{transform:translateY(-50px) scale(1.1);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+@keyframes coin{0%{transform:translate(0,0);opacity:1}55%{transform:translate(-34px,-80px)}100%{transform:translate(-60px,-10px);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flutter{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-6deg) scaleX(1.08)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes flick{0%,100%{opacity:1}45%{opacity:.86}50%{opacity:.97}75%{opacity:.9}}
+@keyframes draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@keyframes shoot{0%,70%{transform:translate(0,0);opacity:0}74%{opacity:1}100%{transform:translate(-320px,140px);opacity:0}}
+@keyframes fly{from{transform:translateX(0)}to{transform:translateX(-260px)}}
+.heart{position:absolute;bottom:-60px;animation:rise linear infinite}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle ease-in-out infinite}
+.beat{animation:beat 1.6s ease-in-out infinite}
+.enter{animation:fadeUp .9s cubic-bezier(.2,.8,.2,1) both}
+.bit{position:absolute;top:0;animation:fall 3.2s linear forwards}
+.pulse{animation:glow 2s ease-out infinite}
+.lg{transform-box:fill-box;transform-origin:50% 0;animation:swing .62s ease-in-out infinite alternate}.lg2{animation-delay:-.62s}
+.bob{animation:bob .31s ease-in-out infinite alternate}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+.far{animation:scroll 34s linear infinite}.near{animation:scroll 14s linear infinite}.mid{animation:scroll 22s linear infinite}
+.drift{animation:drift 16s ease-in-out infinite alternate}
+.tw{animation:twinkle 2.4s ease-in-out infinite}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .5s ease-in-out infinite}
+.st{animation:steam 2.6s ease-out infinite}
+.ckL,.ckR{transform-box:fill-box;transform-origin:50% 100%}.ckL{animation:clinkL 3.4s ease-in-out infinite}.ckR{animation:clinkR 3.4s ease-in-out infinite}
+.nt{animation:noteUp 4s ease-out infinite}
+.fw{transform-box:fill-box;transform-origin:center;animation:burst 2.4s ease-out infinite}
+.hr{animation:hrise 3.2s ease-in-out infinite}
+.flow{stroke-dasharray:12 6;animation:flow 1.2s linear infinite}
+.coin{animation:coin 2.8s ease-out infinite}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin .5s linear infinite}
+.flut{transform-box:fill-box;transform-origin:0 50%;animation:flutter .7s ease-in-out infinite}
+.hop{animation:hop .9s ease-in-out infinite}
+.flick{animation:flick 1.8s steps(4) infinite}
+.draw{stroke-dasharray:900;animation:draw 5s ease-out both}
+.shoot{animation:shoot 5s ease-in infinite}
+.fly{animation:fly 14s linear infinite}
+@media (prefers-reduced-motion: reduce){.heart,.star,.beat,.enter,.bit,.pulse,.lg,.bob,.sway,.blink,.far,.near,.mid,.drift,.tw,.fl,.st,.ckL,.ckR,.nt,.fw,.hr,.flow,.coin,.spin,.flut,.hop,.flick,.draw,.shoot,.fly{animation:none}.heart{bottom:auto;opacity:.5}}
+</style>
+
+<style>[data-if]{display:contents}[data-if][hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<div style="position: relative; min-height: 100vh; overflow: hidden; background: radial-gradient(ellipse at 50% 110%, #4a1f4f 0%, #241a4d 45%, #120f2e 100%); font-family: Inter, system-ui, sans-serif; color: #fdf2f5; display: flex; align-items: center; justify-content: center; padding: 48px 20px; box-sizing: border-box">
+
+  <svg aria-hidden="true" width="0" height="0" style="position: absolute; width: 0; height: 0; overflow: hidden">
+    <defs>
+      <linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3b7a"></stop><stop offset=".45" stop-color="#b4588a"></stop><stop offset=".78" stop-color="#f39a5b"></stop><stop offset="1" stop-color="#ffd08a"></stop></linearGradient>
+      <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f9fd0"></stop><stop offset=".6" stop-color="#f4c08f"></stop><stop offset="1" stop-color="#ffdcaa"></stop></linearGradient>
+      <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b63"></stop><stop offset=".65" stop-color="#4a5f9e"></stop><stop offset="1" stop-color="#f0a98a"></stop></linearGradient>
+      <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060a22"></stop><stop offset=".65" stop-color="#18204d"></stop><stop offset="1" stop-color="#3a2d5e"></stop></linearGradient>
+      <linearGradient id="gTrav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d3a6"></stop><stop offset="1" stop-color="#c9976a"></stop></linearGradient>
+      <linearGradient id="gTravN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7cf86"></stop><stop offset="1" stop-color="#b9773d"></stop></linearGradient>
+      <linearGradient id="gDome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#aab6c4"></stop><stop offset=".4" stop-color="#e8eef4"></stop><stop offset="1" stop-color="#7f8ea0"></stop></linearGradient>
+      <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe0ea"></stop><stop offset="1" stop-color="#2a86a8"></stop></linearGradient>
+      <linearGradient id="gRiver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a5a"></stop><stop offset="1" stop-color="#0a1030"></stop></linearGradient>
+      <linearGradient id="gStep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd7b5"></stop><stop offset="1" stop-color="#c9a87e"></stop></linearGradient>
+      <linearGradient id="gCoatA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3546f"></stop><stop offset="1" stop-color="#a42c48"></stop></linearGradient>
+      <linearGradient id="gJacketB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5590"></stop><stop offset="1" stop-color="#1f2f57"></stop></linearGradient>
+      <linearGradient id="gBeam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fffbe6" stop-opacity=".5"></stop><stop offset="1" stop-color="#fffbe6" stop-opacity="0"></stop></linearGradient>
+      <linearGradient id="gShoot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+      <radialGradient id="gGlow"><stop offset="0" stop-color="#ffd98f" stop-opacity=".85"></stop><stop offset="1" stop-color="#ffd98f" stop-opacity="0"></stop></radialGradient>
+      <radialGradient id="gSun"><stop offset="0" stop-color="#fff2c8"></stop><stop offset=".35" stop-color="#ffd58a" stop-opacity=".9"></stop><stop offset="1" stop-color="#ffb070" stop-opacity="0"></stop></radialGradient>
+      <pattern id="pCob" width="30" height="16" patternUnits="userSpaceOnUse"><rect width="30" height="16" fill="#4f4046"></rect><ellipse cx="7" cy="5" rx="6.5" ry="4" fill="#65535a"></ellipse><ellipse cx="22" cy="5" rx="6.5" ry="4" fill="#5d4c53"></ellipse><ellipse cx="0" cy="13" rx="6.5" ry="4" fill="#5d4c53"></ellipse><ellipse cx="15" cy="13" rx="6.5" ry="4" fill="#6a5960"></ellipse><ellipse cx="30" cy="13" rx="6.5" ry="4" fill="#5d4c53"></ellipse></pattern>
+      <pattern id="pChk" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#f4ede2"></rect><rect width="12" height="12" fill="#c23b3b"></rect><rect x="12" y="12" width="12" height="12" fill="#c23b3b"></rect></pattern>
+      <pattern id="pTile" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#a9553a"></rect><rect width="19" height="9" fill="#b9644a"></rect><rect x="20" y="10" width="19" height="9" fill="#b9644a"></rect></pattern>
+      <pattern id="pPlaid" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#2f5d8a"></rect><rect width="20" height="5" fill="#e9d9b4" opacity=".7"></rect><rect width="5" height="20" fill="#e9d9b4" opacity=".7"></rect></pattern>
+
+      <g id="faceA">
+        <g class="blink"><ellipse cx="-6.5" cy="-1" rx="2.4" ry="3" fill="#24160f"></ellipse><ellipse cx="6.5" cy="-1" rx="2.4" ry="3" fill="#24160f"></ellipse></g>
+        <circle cx="-5.6" cy="-2.2" r=".9" fill="#fff"></circle><circle cx="7.4" cy="-2.2" r=".9" fill="#fff"></circle>
+        <path d="M-10 -6.5 Q-6.5 -8.8 -3.2 -6.8" stroke="#2a1a14" stroke-width="1.3" fill="none" stroke-linecap="round"></path>
+        <path d="M10 -6.5 Q6.5 -8.8 3.2 -6.8" stroke="#2a1a14" stroke-width="1.3" fill="none" stroke-linecap="round"></path>
+        <path d="M-.2 1 Q1.6 4 -.6 4.6" stroke="#9a6040" stroke-width="1" fill="none" stroke-linecap="round"></path>
+        <path d="M-4.5 7.2 Q0 10.8 4.5 7.2" stroke="#8a2f34" stroke-width="1.7" fill="none" stroke-linecap="round"></path>
+        <ellipse cx="-10.5" cy="4.2" rx="3.2" ry="2" fill="#ff7f8a" opacity=".4"></ellipse><ellipse cx="10.5" cy="4.2" rx="3.2" ry="2" fill="#ff7f8a" opacity=".4"></ellipse>
+      </g>
+      <g id="faceB">
+        <g class="blink"><ellipse cx="-6.5" cy="-1" rx="2.3" ry="2.8" fill="#1f130d"></ellipse><ellipse cx="6.5" cy="-1" rx="2.3" ry="2.8" fill="#1f130d"></ellipse></g>
+        <circle cx="-5.6" cy="-2.1" r=".85" fill="#fff"></circle><circle cx="7.4" cy="-2.1" r=".85" fill="#fff"></circle>
+        <path d="M-10.5 -6 Q-6.5 -8.6 -3 -6.6" stroke="#1d1410" stroke-width="2.1" fill="none" stroke-linecap="round"></path>
+        <path d="M10.5 -6 Q6.5 -8.6 3 -6.6" stroke="#1d1410" stroke-width="2.1" fill="none" stroke-linecap="round"></path>
+        <path d="M-.2 1 Q1.8 4.4 -.8 5" stroke="#8a5434" stroke-width="1.1" fill="none" stroke-linecap="round"></path>
+        <path d="M-5 7.6 Q0 11.2 5 7.6" stroke="#6e2a22" stroke-width="1.8" fill="none" stroke-linecap="round"></path>
+        <ellipse cx="-10.5" cy="4.4" rx="3" ry="1.8" fill="#e8766a" opacity=".25"></ellipse><ellipse cx="10.5" cy="4.4" rx="3" ry="1.8" fill="#e8766a" opacity=".25"></ellipse>
+      </g>
+
+      <g id="pAbody">
+        <path d="M-19 -150 C-25 -122 -21 -104 -15 -100 L15 -100 C21 -104 25 -122 19 -150Z" fill="#2b1a14"></path>
+        <path d="M-17 -118 Q-26 -100 -24 -74 L-18 -73 Q-18 -97 -12 -110Z" fill="#c43d5a"></path>
+        <path d="M17 -118 Q26 -100 24 -74 L18 -73 Q18 -97 12 -110Z" fill="#c43d5a"></path>
+        <circle cx="-21" cy="-71" r="4.2" fill="#d39a6e"></circle><circle cx="21" cy="-71" r="4.2" fill="#d39a6e"></circle>
+        <path d="M-17 -118 Q0 -124 17 -118 L27 -50 Q0 -44 -27 -50Z" fill="url(#gCoatA)"></path>
+        <path d="M0 -118 L0 -51" stroke="#8e2440" stroke-width="1.2"></path>
+        <rect x="-23" y="-89" width="46" height="5" fill="#7e1f38"></rect><rect x="-4" y="-90" width="8" height="7" rx="1" fill="none" stroke="#f2c46d" stroke-width="1.4"></rect>
+        <circle cx="-4" cy="-100" r="1.3" fill="#7e1f38"></circle><circle cx="-4" cy="-72" r="1.3" fill="#7e1f38"></circle>
+        <rect x="-4.5" y="-130" width="9" height="12" fill="#c88c62"></rect>
+        <path d="M-12 -121 Q0 -112 12 -121 Q13 -114 0 -107 Q-13 -114 -12 -121Z" fill="#f3e3c3"></path>
+        <path d="M5 -112 L9 -96 L3 -96Z" fill="#e8d4ad"></path>
+        <ellipse cx="-17" cy="-144" rx="3" ry="4.5" fill="#c88c62"></ellipse><ellipse cx="17" cy="-144" rx="3" ry="4.5" fill="#c88c62"></ellipse>
+        <circle cx="0" cy="-145" r="17" fill="#d39a6e"></circle>
+        <use href="#faceA" x="0" y="-143"></use>
+        <path d="M-18.5 -146 Q-17 -166 2 -164 Q18 -163 18.5 -146 Q13 -157 3 -155 Q-6 -153 -11 -150 Q-15 -148 -18.5 -146Z" fill="#2b1a14"></path>
+        <path d="M-6 -160 Q2 -162 10 -158" stroke="#5a3a2a" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+        <circle cx="15" cy="-136" r="1.6" fill="#f2c46d"></circle>
+      </g>
+      <g id="pA">
+        <g class="lg"><rect x="-10" y="-52" width="7" height="50" rx="3" fill="#3a2a3a"></rect><ellipse cx="-6.5" cy="-1.5" rx="6.5" ry="3" fill="#1a1014"></ellipse></g>
+        <g class="lg lg2"><rect x="3" y="-52" width="7" height="50" rx="3" fill="#3a2a3a"></rect><ellipse cx="6.5" cy="-1.5" rx="6.5" ry="3" fill="#1a1014"></ellipse></g>
+        <use href="#pAbody"></use>
+      </g>
+      <g id="pAs">
+        <rect x="-10" y="-52" width="7" height="50" rx="3" fill="#3a2a3a"></rect><ellipse cx="-6.5" cy="-1.5" rx="6.5" ry="3" fill="#1a1014"></ellipse>
+        <rect x="3" y="-52" width="7" height="50" rx="3" fill="#3a2a3a"></rect><ellipse cx="6.5" cy="-1.5" rx="6.5" ry="3" fill="#1a1014"></ellipse>
+        <use href="#pAbody"></use>
+      </g>
+
+      <g id="pBbody">
+        <path d="M-20 -132 Q-30 -112 -27 -84 L-20 -83 Q-20 -108 -14 -122Z" fill="#2c4479"></path>
+        <path d="M20 -132 Q30 -112 27 -84 L20 -83 Q20 -108 14 -122Z" fill="#2c4479"></path>
+        <circle cx="-23.5" cy="-80" r="4.5" fill="#b98056"></circle><circle cx="23.5" cy="-80" r="4.5" fill="#b98056"></circle>
+        <path d="M-20 -132 Q0 -138 20 -132 L23 -60 L-23 -60Z" fill="url(#gJacketB)"></path>
+        <path d="M-8 -133 L0 -110 L8 -133Z" fill="#f4f1ea"></path>
+        <path d="M-8 -133 L-2 -108 L-10 -96" stroke="#16223f" stroke-width="1.4" fill="none"></path><path d="M8 -133 L2 -108 L10 -96" stroke="#16223f" stroke-width="1.4" fill="none"></path>
+        <rect x="-15" y="-104" width="8" height="2" fill="#f4f1ea"></rect>
+        <circle cx="0" cy="-90" r="1.4" fill="#16223f"></circle><circle cx="0" cy="-76" r="1.4" fill="#16223f"></circle>
+        <rect x="-5" y="-145" width="10" height="13" fill="#a87048"></rect>
+        <ellipse cx="-17.5" cy="-158" rx="3" ry="4.6" fill="#a87048"></ellipse><ellipse cx="17.5" cy="-158" rx="3" ry="4.6" fill="#a87048"></ellipse>
+        <circle cx="0" cy="-159" r="17.5" fill="#b98056"></circle>
+        <use href="#faceB" x="0" y="-157"></use>
+        <path d="M-18 -161 Q-20 -181 0 -180 Q20 -181 18 -161 Q16 -170 7 -171 Q-1 -166 -9 -170 Q-15 -169 -18 -161Z" fill="#1d1410"></path>
+        <path d="M-4 -176 Q4 -180 12 -173" stroke="#3a2a22" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+      </g>
+      <g id="pB">
+        <g class="lg lg2"><rect x="-11" y="-62" width="9" height="60" rx="3" fill="#2e2e3a"></rect><ellipse cx="-7" cy="-1.5" rx="7.5" ry="3.2" fill="#5a3622"></ellipse></g>
+        <g class="lg"><rect x="2" y="-62" width="9" height="60" rx="3" fill="#2e2e3a"></rect><ellipse cx="7" cy="-1.5" rx="7.5" ry="3.2" fill="#5a3622"></ellipse></g>
+        <use href="#pBbody"></use>
+      </g>
+      <g id="pBs">
+        <rect x="-11" y="-62" width="9" height="60" rx="3" fill="#2e2e3a"></rect><ellipse cx="-7" cy="-1.5" rx="7.5" ry="3.2" fill="#5a3622"></ellipse>
+        <rect x="2" y="-62" width="9" height="60" rx="3" fill="#2e2e3a"></rect><ellipse cx="7" cy="-1.5" rx="7.5" ry="3.2" fill="#5a3622"></ellipse>
+        <use href="#pBbody"></use>
+      </g>
+
+      <g id="bay"><rect width="40" height="50" fill="url(#gTrav)"></rect><path d="M8 50 V23 a12 12 0 0 1 24 0 V50Z" fill="#5c3d2c"></path><rect width="5" height="50" fill="#ecc893"></rect><rect x="36" width="4" height="50" fill="#b3845a"></rect><rect width="40" height="4" fill="#e8c493"></rect><path d="M10 50 V25 a10 10 0 0 1 6 -9" stroke="#3a2418" stroke-width="2" fill="none" opacity=".5"></path></g>
+      <g id="bayN"><rect width="40" height="50" fill="url(#gTravN)"></rect><path d="M8 50 V23 a12 12 0 0 1 24 0 V50Z" fill="#ffcf73"></path><path d="M8 50 V23 a12 12 0 0 1 24 0 V50Z" fill="#c96a1f" opacity=".35"></path><rect width="5" height="50" fill="#f8d79a"></rect><rect x="36" width="4" height="50" fill="#a86a32"></rect><rect width="40" height="4" fill="#f8d79a"></rect></g>
+      <g id="colosseum">
+        <path d="M300 0 V-160 L340 -150 L360 -116 L440 -112 L450 -70 L520 -64 V0Z" fill="#9a5f3d"></path>
+        <path d="M310 -150 L330 -146 V0 H310Z" fill="#7a452a"></path>
+        <use href="#bay" x="0" y="-50"></use><use href="#bay" x="40" y="-50"></use><use href="#bay" x="80" y="-50"></use><use href="#bay" x="120" y="-50"></use><use href="#bay" x="160" y="-50"></use><use href="#bay" x="200" y="-50"></use><use href="#bay" x="240" y="-50"></use><use href="#bay" x="280" y="-50"></use><use href="#bay" x="320" y="-50"></use><use href="#bay" x="360" y="-50"></use><use href="#bay" x="400" y="-50"></use><use href="#bay" x="440" y="-50"></use><use href="#bay" x="480" y="-50"></use>
+        <rect y="-58" width="520" height="8" fill="#e6c08e"></rect>
+        <use href="#bay" x="0" y="-108"></use><use href="#bay" x="40" y="-108"></use><use href="#bay" x="80" y="-108"></use><use href="#bay" x="120" y="-108"></use><use href="#bay" x="160" y="-108"></use><use href="#bay" x="200" y="-108"></use><use href="#bay" x="240" y="-108"></use><use href="#bay" x="280" y="-108"></use><use href="#bay" x="320" y="-108"></use><use href="#bay" x="360" y="-108"></use><use href="#bay" x="400" y="-108"></use>
+        <rect y="-116" width="440" height="8" fill="#e6c08e"></rect>
+        <use href="#bay" x="0" y="-166"></use><use href="#bay" x="40" y="-166"></use><use href="#bay" x="80" y="-166"></use><use href="#bay" x="120" y="-166"></use><use href="#bay" x="160" y="-166"></use><use href="#bay" x="200" y="-166"></use><use href="#bay" x="240" y="-166"></use><use href="#bay" x="280" y="-166"></use><use href="#bay" x="320" y="-166"></use>
+        <rect y="-174" width="360" height="8" fill="#e6c08e"></rect>
+        <path d="M0 -174 V-226 H300 L304 -214 L298 -200 L306 -186 L300 -174Z" fill="url(#gTrav)"></path>
+        <rect y="-226" width="300" height="5" fill="#ecc893"></rect>
+        <g fill="#5c3d2c"><rect x="15" y="-208" width="10" height="14"></rect><rect x="95" y="-208" width="10" height="14"></rect><rect x="175" y="-208" width="10" height="14"></rect><rect x="255" y="-208" width="10" height="14"></rect></g>
+        <g fill="#b3845a"><rect x="38" y="-226" width="4" height="52"></rect><rect x="78" y="-226" width="4" height="52"></rect><rect x="118" y="-226" width="4" height="52"></rect><rect x="158" y="-226" width="4" height="52"></rect><rect x="198" y="-226" width="4" height="52"></rect><rect x="238" y="-226" width="4" height="52"></rect><rect x="278" y="-226" width="4" height="52"></rect></g>
+        <rect x="-4" y="-226" width="10" height="226" fill="#7a4a30" opacity=".25"></rect>
+      </g>
+      <g id="colosseumN">
+        <path d="M300 0 V-160 L340 -150 L360 -116 L440 -112 L450 -70 L520 -64 V0Z" fill="#7a3f1e"></path>
+        <use href="#bayN" x="0" y="-50"></use><use href="#bayN" x="40" y="-50"></use><use href="#bayN" x="80" y="-50"></use><use href="#bayN" x="120" y="-50"></use><use href="#bayN" x="160" y="-50"></use><use href="#bayN" x="200" y="-50"></use><use href="#bayN" x="240" y="-50"></use><use href="#bayN" x="280" y="-50"></use><use href="#bayN" x="320" y="-50"></use><use href="#bayN" x="360" y="-50"></use><use href="#bayN" x="400" y="-50"></use><use href="#bayN" x="440" y="-50"></use><use href="#bayN" x="480" y="-50"></use>
+        <rect y="-58" width="520" height="8" fill="#f8d79a"></rect>
+        <use href="#bayN" x="0" y="-108"></use><use href="#bayN" x="40" y="-108"></use><use href="#bayN" x="80" y="-108"></use><use href="#bayN" x="120" y="-108"></use><use href="#bayN" x="160" y="-108"></use><use href="#bayN" x="200" y="-108"></use><use href="#bayN" x="240" y="-108"></use><use href="#bayN" x="280" y="-108"></use><use href="#bayN" x="320" y="-108"></use><use href="#bayN" x="360" y="-108"></use><use href="#bayN" x="400" y="-108"></use>
+        <rect y="-116" width="440" height="8" fill="#f8d79a"></rect>
+        <use href="#bayN" x="0" y="-166"></use><use href="#bayN" x="40" y="-166"></use><use href="#bayN" x="80" y="-166"></use><use href="#bayN" x="120" y="-166"></use><use href="#bayN" x="160" y="-166"></use><use href="#bayN" x="200" y="-166"></use><use href="#bayN" x="240" y="-166"></use><use href="#bayN" x="280" y="-166"></use><use href="#bayN" x="320" y="-166"></use>
+        <rect y="-174" width="360" height="8" fill="#f8d79a"></rect>
+        <path d="M0 -174 V-226 H300 L304 -214 L298 -200 L306 -186 L300 -174Z" fill="url(#gTravN)"></path>
+        <g fill="#ffcf73"><rect x="15" y="-208" width="10" height="14"></rect><rect x="95" y="-208" width="10" height="14"></rect><rect x="175" y="-208" width="10" height="14"></rect><rect x="255" y="-208" width="10" height="14"></rect></g>
+      </g>
+
+      <g id="dome">
+        <rect x="-90" y="-80" width="180" height="80" fill="var(--stone, #d8cbb0)"></rect>
+        <path d="M-46 -80 L0 -98 L46 -80Z" fill="var(--stone, #d8cbb0)"></path>
+        <g fill="#000" opacity=".14"><rect x="-82" y="-74" width="6" height="74"></rect><rect x="-60" y="-74" width="6" height="74"></rect><rect x="-38" y="-74" width="6" height="74"></rect><rect x="32" y="-74" width="6" height="74"></rect><rect x="54" y="-74" width="6" height="74"></rect><rect x="76" y="-74" width="6" height="74"></rect></g>
+        <rect x="-64" y="-124" width="128" height="44" fill="var(--stone, #d8cbb0)"></rect>
+        <g fill="var(--win, #4b4a52)"><rect x="-54" y="-116" width="8" height="24" rx="4"></rect><rect x="-32" y="-116" width="8" height="24" rx="4"></rect><rect x="-10" y="-116" width="8" height="24" rx="4"></rect><rect x="12" y="-116" width="8" height="24" rx="4"></rect><rect x="34" y="-116" width="8" height="24" rx="4"></rect></g>
+        <rect x="-68" y="-128" width="136" height="6" fill="var(--stone, #d8cbb0)"></rect>
+        <path d="M-60 -128 C-60 -204 60 -204 60 -128Z" fill="url(#gDome)"></path>
+        <g stroke="#6f7d8f" stroke-width="1.4" fill="none"><path d="M-30 -128 C-30 -178 -10 -192 0 -194"></path><path d="M30 -128 C30 -178 10 -192 0 -194"></path><path d="M0 -128 V-194"></path><path d="M-48 -128 C-48 -170 -22 -188 -8 -193"></path><path d="M48 -128 C48 -170 22 -188 8 -193"></path></g>
+        <g fill="var(--win, #4b4a52)"><rect x="-40" y="-152" width="6" height="8" rx="2"></rect><rect x="-17" y="-160" width="6" height="8" rx="2"></rect><rect x="11" y="-160" width="6" height="8" rx="2"></rect><rect x="34" y="-152" width="6" height="8" rx="2"></rect></g>
+        <rect x="-10" y="-212" width="20" height="20" fill="var(--stone, #d8cbb0)"></rect>
+        <path d="M-11 -212 Q0 -226 11 -212Z" fill="url(#gDome)"></path>
+        <rect x="-1.2" y="-240" width="2.4" height="15" fill="#c79a3e"></rect><rect x="-6" y="-235" width="12" height="2.4" fill="#c79a3e"></rect>
+      </g>
+      <g id="pine">
+        <path d="M-4 0 Q-8 -60 3 -112 L10 -112 Q1 -60 5 0Z" fill="#4a3426"></path>
+        <path d="M4 -100 Q-18 -112 -36 -120" stroke="#4a3426" stroke-width="4" fill="none"></path><path d="M8 -104 Q30 -116 42 -124" stroke="#4a3426" stroke-width="4" fill="none"></path>
+        <ellipse cx="0" cy="-130" rx="74" ry="20" fill="#203a26"></ellipse><ellipse cx="-32" cy="-138" rx="42" ry="16" fill="#2a4a30"></ellipse><ellipse cx="28" cy="-140" rx="46" ry="15" fill="#2a4a30"></ellipse><ellipse cx="2" cy="-149" rx="40" ry="12" fill="#355c39"></ellipse><ellipse cx="-14" cy="-152" rx="16" ry="5" fill="#46723f"></ellipse>
+      </g>
+      <g id="cypress"><ellipse cx="0" cy="-62" rx="11" ry="62" fill="#1d3826"></ellipse><ellipse cx="-3" cy="-68" rx="5" ry="50" fill="#2a4b33"></ellipse></g>
+      <g id="win"><rect x="6" width="22" height="34" fill="var(--win, #3b2b26)"></rect><rect width="6" height="34" fill="#2f5d46"></rect><rect x="28" width="6" height="34" fill="#2f5d46"></rect><rect x="3" y="34" width="28" height="3" fill="#f3e6cf"></rect><rect x="3" y="-5" width="28" height="3" fill="#f3e6cf"></rect><rect x="16.5" width="1" height="34" fill="#2a1d18" opacity=".5"></rect></g>
+      <g id="palazzo">
+        <rect x="-2" y="-8" width="164" height="9" fill="#9e4630"></rect>
+        <rect width="160" height="240"></rect>
+        <rect width="160" height="10" fill="#000" opacity=".16"></rect><rect y="10" width="160" height="4" fill="#f3e6cf" opacity=".55"></rect>
+        <rect x="148" y="14" width="12" height="226" fill="#000" opacity=".1"></rect>
+        <use href="#win" x="14" y="40"></use><use href="#win" x="63" y="40"></use><use href="#win" x="112" y="40"></use>
+        <use href="#win" x="14" y="100"></use><use href="#win" x="63" y="96"></use><use href="#win" x="112" y="100"></use>
+        <rect x="56" y="134" width="48" height="4" fill="#3a2a24"></rect>
+        <path d="M58 134 v-14 M66 134 v-14 M74 134 v-14 M82 134 v-14 M90 134 v-14 M98 134 v-14 M56 120 h48" stroke="#3a2a24" stroke-width="1.5"></path>
+        <g fill="#3f7a3a"><circle cx="64" cy="119" r="4"></circle><circle cx="84" cy="119" r="4"></circle><circle cx="96" cy="120" r="3.5"></circle></g>
+        <g fill="#d8343f"><circle cx="61" cy="116" r="3"></circle><circle cx="80" cy="115" r="3"></circle><circle cx="99" cy="117" r="3"></circle></g>
+        <rect y="160" width="160" height="5" fill="#f3e6cf" opacity=".45"></rect>
+        <path d="M60 240 V198 a20 20 0 0 1 40 0 V240Z" fill="#3a2320"></path>
+        <rect x="16" y="196" width="28" height="44" fill="var(--win, #3b2b26)"></rect><rect x="12" y="188" width="36" height="8" fill="#7a2b34"></rect>
+        <rect x="116" y="196" width="28" height="44" fill="var(--win, #3b2b26)"></rect>
+        <g fill="#3d6b35"><circle cx="8" cy="148" r="9"></circle><circle cx="14" cy="164" r="10"></circle><circle cx="6" cy="180" r="9"></circle><circle cx="10" cy="132" r="7"></circle><circle cx="18" cy="120" r="6"></circle></g>
+        <g fill="#56904a"><circle cx="12" cy="156" r="5"></circle><circle cx="9" cy="174" r="5"></circle><circle cx="16" cy="126" r="3"></circle></g>
+        <rect x="142" y="14" width="3" height="226" fill="#7a5a45"></rect>
+      </g>
+      <g id="lamp"><rect x="-2.5" y="-132" width="5" height="132" fill="#1e1a22"></rect><rect x="-9" y="-10" width="18" height="10" fill="#1e1a22"></rect><path d="M-11 -132 h22 l-4 -20 h-14z" fill="#1e1a22"></path><rect x="-7" y="-150" width="14" height="17" fill="#ffe6ad"></rect><path d="M-9 -152 h18 l-9 -8z" fill="#1e1a22"></path><circle cy="-142" r="36" fill="url(#gGlow)"></circle></g>
+      <g id="vespa">
+        <g class="spin"><circle cx="-42" cy="-15" r="15" fill="#1b1820"></circle><circle cx="-42" cy="-15" r="8" fill="#cfd6dc"></circle><path d="M-42 -23 V-7 M-50 -15 H-34" stroke="#7d868f" stroke-width="2"></path></g>
+        <g class="spin"><circle cx="44" cy="-15" r="15" fill="#1b1820"></circle><circle cx="44" cy="-15" r="8" fill="#cfd6dc"></circle><path d="M44 -23 V-7 M36 -15 H52" stroke="#7d868f" stroke-width="2"></path></g>
+        <path d="M-70 -24 Q-72 -60 -30 -62 L-6 -62 L-4 -30 L30 -30 Q40 -30 44 -42 L54 -80 L62 -80 L58 -40 Q58 -22 40 -20 L-60 -20Z" fill="#8fd3bf"></path>
+        <path d="M-66 -40 Q-60 -56 -34 -56" stroke="#cdeee4" stroke-width="3" fill="none"></path>
+        <path d="M-56 -66 Q-30 -76 -4 -66 L-6 -60 L-56 -60Z" fill="#6b3a24"></path>
+        <path d="M58 -80 L50 -96 M44 -98 H64" stroke="#c9d1d8" stroke-width="3.5" stroke-linecap="round"></path>
+        <circle cx="62" cy="-82" r="5" fill="#fff3c2"></circle>
+        <rect x="-74" y="-30" width="8" height="5" fill="#d8343f"></rect>
+      </g>
+      <g id="steps">
+        <rect x="-110" y="-318" width="220" height="100" fill="var(--stone, #efd9b8)"></rect>
+        <rect x="-118" y="-372" width="40" height="60" fill="var(--stone, #efd9b8)"></rect><rect x="78" y="-372" width="40" height="60" fill="var(--stone, #efd9b8)"></rect>
+        <path d="M-120 -372 Q-98 -396 -76 -372Z" fill="#8c8f8a"></path><path d="M76 -372 Q98 -396 120 -372Z" fill="#8c8f8a"></path>
+        <g fill="var(--win, #6a5444)"><rect x="-106" y="-362" width="16" height="26" rx="8"></rect><rect x="90" y="-362" width="16" height="26" rx="8"></rect><rect x="-60" y="-300" width="22" height="34" rx="11"></rect><rect x="-11" y="-306" width="22" height="40" rx="11"></rect><rect x="38" y="-300" width="22" height="34" rx="11"></rect></g>
+        <path d="M-60 -318 L0 -342 L60 -318Z" fill="var(--stone, #efd9b8)"></path>
+        <rect x="-170" y="-222" width="340" height="12" fill="#e3c9a2"></rect>
+        <path d="M-6 -216 L-4 -300 L0 -310 L4 -300 L6 -216Z" fill="#c9ad86"></path><rect x="-10" y="-222" width="20" height="8" fill="#b89a72"></rect>
+        <path d="M-160 -210 L160 -210 L320 0 L-320 0Z" fill="url(#gStep)"></path>
+        <g stroke="#b99770" stroke-width="1.3" opacity=".75"><path d="M-160 -198 H160 M-170 -186 H170 M-178 -174 H178 M-186 -162 H186 M-196 -150 H196 M-204 -138 H204 M-212 -126 H212 M-222 -114 H222 M-230 -102 H230 M-240 -90 H240 M-248 -78 H248 M-256 -66 H256 M-266 -54 H266 M-274 -42 H274 M-284 -30 H284 M-292 -18 H292 M-300 -8 H300"></path></g>
+        <rect x="-205" y="-140" width="410" height="9" fill="#f1dfc0"></rect><rect x="-252" y="-74" width="504" height="9" fill="#f1dfc0"></rect>
+        <path d="M-160 -212 L-320 2" stroke="#f3e2c4" stroke-width="8"></path><path d="M160 -212 L320 2" stroke="#f3e2c4" stroke-width="8"></path>
+        <g fill="#ff7fb0"><circle cx="-190" cy="-146" r="7"></circle><circle cx="-150" cy="-146" r="7"></circle><circle cx="150" cy="-146" r="7"></circle><circle cx="190" cy="-146" r="7"></circle><circle cx="-236" cy="-80" r="7"></circle><circle cx="-196" cy="-80" r="7"></circle><circle cx="196" cy="-80" r="7"></circle><circle cx="236" cy="-80" r="7"></circle></g>
+        <g fill="#e0558f"><circle cx="-186" cy="-143" r="4"></circle><circle cx="154" cy="-143" r="4"></circle><circle cx="-232" cy="-77" r="4"></circle><circle cx="200" cy="-77" r="4"></circle></g>
+      </g>
+      <g id="fwk" stroke-width="3" stroke-linecap="round"><line x1="0" y1="-12" x2="0" y2="-34"></line><line x1="8.5" y1="-8.5" x2="24" y2="-24"></line><line x1="12" y1="0" x2="34" y2="0"></line><line x1="8.5" y1="8.5" x2="24" y2="24"></line><line x1="0" y1="12" x2="0" y2="34"></line><line x1="-8.5" y1="8.5" x2="-24" y2="24"></line><line x1="-12" y1="0" x2="-34" y2="0"></line><line x1="-8.5" y1="-8.5" x2="-24" y2="-24"></line></g>
+      <path id="hrt" d="M0 0 c-9 -14 -30 -4 -18 12 l18 16 l18 -16 c12 -16 -9 -26 -18 -12z"></path>
+      <g id="skyline">
+        <g fill="var(--sk, #2a2347)"><rect x="0" y="-40" width="60" height="40"></rect><rect x="60" y="-56" width="40" height="56"></rect><rect x="100" y="-34" width="70" height="34"></rect><rect x="170" y="-62" width="28" height="62"></rect><path d="M166 -62 L184 -82 L202 -62Z"></path><rect x="198" y="-44" width="90" height="44"></rect><path d="M300 -44 Q330 -96 360 -44Z"></path><rect x="288" y="-44" width="84" height="44"></rect><rect x="372" y="-30" width="80" height="30"></rect><rect x="452" y="-52" width="44" height="52"></rect><path d="M500 -38 Q520 -70 540 -38Z"></path><rect x="496" y="-38" width="70" height="38"></rect><rect x="566" y="-58" width="26" height="58"></rect><rect x="592" y="-36" width="110" height="36"></rect><path d="M640 -36 Q656 -62 672 -36Z"></path><rect x="702" y="-48" width="98" height="48"></rect></g>
+        <g fill="var(--lit, #ffd28a)"><rect x="12" y="-30" width="3" height="4"></rect><rect x="30" y="-22" width="3" height="4"></rect><rect x="72" y="-44" width="3" height="4"></rect><rect x="86" y="-30" width="3" height="4"></rect><rect x="120" y="-24" width="3" height="4"></rect><rect x="150" y="-18" width="3" height="4"></rect><rect x="210" y="-34" width="3" height="4"></rect><rect x="240" y="-20" width="3" height="4"></rect><rect x="270" y="-30" width="3" height="4"></rect><rect x="390" y="-20" width="3" height="4"></rect><rect x="420" y="-14" width="3" height="4"></rect><rect x="464" y="-40" width="3" height="4"></rect><rect x="520" y="-24" width="3" height="4"></rect><rect x="610" y="-26" width="3" height="4"></rect><rect x="650" y="-18" width="3" height="4"></rect><rect x="720" y="-36" width="3" height="4"></rect><rect x="760" y="-22" width="3" height="4"></rect></g>
+      </g>
+    </defs>
+  </svg>
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+    <span id="L-stars" style="display:contents"></span>
+    <span id="L-hearts" style="display:contents"></span>
+    <div data-if="showConfetti">
+      <span id="L-confetti" style="display:contents"></span>
+    </div>
+  </div>
+
+  <button data-click="toggleMusic" data-aria="musicLabel" style="position: absolute; top: 20px; right: 20px; z-index: 2; width: 48px; height: 48px; border-radius: 24px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fdf2f5; cursor: pointer; display: flex; align-items: center; justify-content: center">
+    <div data-if="musicOn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+    </div>
+    <div data-if="musicOff">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="m16 9 6 6"></path><path d="m22 9-6 6"></path></svg>
+    </div>
+  </button>
+
+  <div style="position: relative; z-index: 1; width: 100%; max-width: 760px; text-align: center">
+
+    <div data-if="isIntro">
+      <div class="enter" style="display: flex; flex-direction: column; align-items: center; gap: 28px">
+        <p style="margin: 0; font-size: 14px; letter-spacing: .28em; text-transform: uppercase; color: #f6c36b">A little something, across the miles</p>
+        <h1 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(40px, 7vw, 72px); line-height: 1.05">For <span data-t="partner"></span></h1>
+        <button class="beat pulse" data-click="open" style="width: 168px; height: 168px; border-radius: 50%; border: none; cursor: pointer; background: radial-gradient(circle at 35% 30%, #ff9ab0, #e8436a 70%); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 600 15px Inter, sans-serif">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.9 0 6.1 4.2 4.6 7.7C19.5 16.4 12 21 12 21z"></path></svg>
+          Tap to open
+        </button>
+        <p style="margin: 0; font-size: 15px; color: #d9c9e6">Sound on for the full effect</p>
+      </div>
+    </div>
+
+    <div data-if="isAsk">
+      <div class="enter" style="display: flex; flex-direction: column; align-items: center; gap: 24px">
+        <p style="margin: 0; font-size: 14px; letter-spacing: .28em; text-transform: uppercase; color: #f6c36b">Wherever you are tonight</p>
+        <h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(36px, 6vw, 60px); line-height: 1.1">The distance is just a number.<br><span style="font-style: italic; color: #ff9ab0">You're still my favourite person.</span></h2>
+        <p style="margin: 0; max-width: 540px; font-size: 18px; line-height: 1.6; color: #e9dcf0">We said "forever" not that long ago, and I want to spend a little of it with you this week. I can't fly you to Rome tonight, so I built us one.</p>
+        <p style="margin: 8px 0 0; font-family: 'DM Serif Display', serif; font-size: clamp(26px, 4vw, 36px)">Will you go on a date with me in Rome?</p>
+        <div style="position: relative; display: flex; gap: 20px; justify-content: center; align-items: center; min-height: 72px; width: 100%">
+          <button class="pulse" data-click="sayYes" style="min-width: 160px; height: 56px; padding: 0 28px; border-radius: 28px; border: none; cursor: pointer; background: #ff6b8b; color: #1a0f24; font: 600 18px Inter, sans-serif">Sì, obviously</button>
+          <button data-hover="dodge" data-click="dodge" data-style="noStyle"><span data-t="noLabel"></span></button>
+        </div>
+      </div>
+    </div>
+
+    <div data-if="isPlan">
+      <div class="enter" style="display: flex; flex-direction: column; align-items: center; gap: 22px">
+        <h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(34px, 5.5vw, 54px)">You said yes! Best answer ever.</h2>
+        <p style="margin: 0; font-size: 17px; color: #e9dcf0">Rome is waiting. Pick how we spend our night.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; width: 100%">
+          <span id="L-ideas" style="display:contents"></span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+          <span id="L-whens" style="display:contents"></span>
+        </div>
+        <button data-click="confirm" style="min-width: 220px; height: 56px; padding: 0 28px; border-radius: 28px; border: none; cursor: pointer; background: #f6c36b; color: #1a0f24; font: 600 17px Inter, sans-serif">Take me to Rome</button>
+      </div>
+    </div>
+
+    <div data-if="isStory">
+      <div class="enter" style="display: flex; flex-direction: column; align-items: center; gap: 18px">
+        <p style="margin: 0; font-size: 14px; letter-spacing: .28em; text-transform: uppercase; color: #f6c36b"><span data-t="storyName"></span></p>
+        <div style="position: relative; width: 100%; height: 400px; border-radius: 28px; overflow: hidden; border: 1px solid rgba(255,255,255,.16); background: #1b1740; box-shadow: 0 30px 80px rgba(0,0,0,.45)">
+
+          <div data-if="d1">
+            <svg role="img" aria-label="At the Trevi Fountain at golden hour, the two of you toss coins over your shoulders" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block">
+              <rect width="800" height="400" fill="url(#gGold)"></rect>
+              <circle cx="690" cy="70" r="90" fill="url(#gSun)"></circle>
+              <use href="#palazzo" x="-40" y="40" fill="#d99b5c"></use><use href="#palazzo" x="680" y="30" fill="#c9734a"></use>
+              <rect x="170" y="96" width="460" height="170" fill="#efe2c8"></rect>
+              <rect x="160" y="90" width="480" height="9" fill="#dcc9a6"></rect>
+              <rect x="215" y="52" width="370" height="40" fill="#e9dabd"></rect><rect x="255" y="60" width="290" height="22" fill="#dccaa6"></rect><rect x="205" y="48" width="390" height="6" fill="#d6c29c"></rect>
+              <g fill="#7b6a55" opacity=".55"><rect x="275" y="67" width="250" height="3"></rect><rect x="300" y="73" width="200" height="3"></rect></g>
+              <g fill="#cdb894"><rect x="196" y="100" width="8" height="166"></rect><rect x="238" y="100" width="8" height="166"></rect><rect x="554" y="100" width="8" height="166"></rect><rect x="596" y="100" width="8" height="166"></rect></g>
+              <g fill="#6d5a45"><rect x="256" y="118" width="30" height="40"></rect><rect x="256" y="186" width="30" height="40"></rect><rect x="514" y="118" width="30" height="40"></rect><rect x="514" y="186" width="30" height="40"></rect></g>
+              <g fill="#dcc9a6"><path d="M250 118 L271 106 L292 118Z"></path><path d="M508 118 L529 106 L550 118Z"></path></g>
+              <path d="M344 266 V152 a56 56 0 0 1 112 0 V266Z" fill="#d6c19c"></path>
+              <path d="M356 266 V156 a44 44 0 0 1 88 0 V266Z" fill="#bfa77f"></path>
+              <g fill="#f8f3e8"><rect x="320" y="104" width="12" height="162"></rect><rect x="336" y="104" width="12" height="162"></rect><rect x="452" y="104" width="12" height="162"></rect><rect x="468" y="104" width="12" height="162"></rect></g>
+              <g fill="#e3d4b5"><rect x="316" y="98" width="36" height="8"></rect><rect x="448" y="98" width="36" height="8"></rect></g>
+              <circle cx="400" cy="160" r="9" fill="#f7f2e8"></circle><path d="M392 168 Q400 164 408 168 L413 208 Q400 214 387 208Z" fill="#f2ece0"></path><path d="M407 172 L422 150" stroke="#f2ece0" stroke-width="5" stroke-linecap="round"></path><path d="M386 190 Q378 210 392 222" stroke="#e5dccb" stroke-width="6" fill="none"></path>
+              <ellipse cx="400" cy="230" rx="38" ry="11" fill="#f1ead9"></ellipse>
+              <g fill="#f2ece0"><circle cx="290" cy="210" r="6"></circle><rect x="285" y="216" width="10" height="26"></rect><circle cx="510" cy="210" r="6"></circle><rect x="505" y="216" width="10" height="26"></rect></g>
+              <path d="M150 300 Q190 262 240 272 Q290 248 340 262 Q400 240 460 262 Q510 248 560 272 Q610 262 650 300Z" fill="#cdbf9f"></path>
+              <path d="M200 286 Q240 270 280 280 M330 270 Q370 258 410 268 M470 272 Q520 262 560 280" stroke="#a99a7a" stroke-width="3" fill="none"></path>
+              <g stroke="#ffffff" stroke-width="4" fill="none" opacity=".85" stroke-linecap="round"><path class="flow" d="M380 240 Q370 262 372 300"></path><path class="flow" d="M420 240 Q430 262 428 300"></path><path class="flow" d="M300 262 Q292 280 296 302"></path><path class="flow" d="M500 262 Q508 280 504 302"></path><path class="flow" d="M240 274 Q234 288 238 304"></path><path class="flow" d="M560 274 Q566 288 562 304"></path></g>
+              <path d="M110 300 H690 L700 334 H100Z" fill="url(#gWater)"></path>
+              <g stroke="#e6fbff" stroke-width="2" stroke-linecap="round" opacity=".8"><path class="tw" d="M180 312 h24"></path><path class="tw" style="animation-delay: -.8s" d="M300 320 h30"></path><path class="tw" style="animation-delay: -1.4s" d="M470 314 h26"></path><path class="tw" style="animation-delay: -.3s" d="M600 322 h22"></path></g>
+              <rect x="96" y="332" width="608" height="12" rx="3" fill="#eadfc8"></rect>
+              <rect y="344" width="800" height="56" fill="url(#pCob)"></rect>
+              <use href="#lamp" x="120" y="344"></use><use href="#lamp" x="680" y="344"></use>
+              <g transform="translate(362 384)"><g class="sway"><use href="#pBs"></use></g></g>
+              <g transform="translate(438 384)"><g class="sway" style="animation-delay: -2s"><use href="#pAs"></use></g></g>
+              <circle class="coin" cx="458" cy="312" r="4" fill="#f6c84e" stroke="#b88a22"></circle>
+              <circle class="coin" style="animation-delay: -1.4s" cx="384" cy="303" r="4" fill="#f6c84e" stroke="#b88a22"></circle>
+            </svg>
+          </div>
+
+          <div data-if="d2">
+            <svg role="img" aria-label="Walking hand in hand through the ivy-covered lanes of Trastevere at dusk" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block">
+              <rect width="800" height="400" fill="url(#gDusk)"></rect>
+              <g transform="translate(560 160) scale(.55)" style="--stone: #b98d86"><use href="#dome"></use></g>
+              <g class="far" style="--win: #ffd28a">
+                <use href="#palazzo" x="0" y="110" fill="#c76b3e"></use><use href="#palazzo" x="160" y="90" fill="#e0b46e"></use><use href="#palazzo" x="320" y="120" fill="#d98d6a"></use><use href="#palazzo" x="480" y="96" fill="#cf9150"></use><use href="#palazzo" x="640" y="114" fill="#b85a3a"></use>
+                <use href="#palazzo" x="800" y="110" fill="#c76b3e"></use><use href="#palazzo" x="960" y="90" fill="#e0b46e"></use><use href="#palazzo" x="1120" y="120" fill="#d98d6a"></use><use href="#palazzo" x="1280" y="96" fill="#cf9150"></use><use href="#palazzo" x="1440" y="114" fill="#b85a3a"></use>
+                <g stroke="#3a2a2a" stroke-width="1.2" fill="none"><path d="M150 180 Q240 200 330 182"></path><path d="M950 180 Q1040 200 1130 182"></path></g>
+                <g><rect x="190" y="188" width="14" height="18" fill="#f4f1ea"></rect><rect x="216" y="192" width="12" height="16" fill="#e3546f"></rect><rect x="246" y="192" width="16" height="14" fill="#8fd3bf"></rect><rect x="990" y="188" width="14" height="18" fill="#f4f1ea"></rect><rect x="1016" y="192" width="12" height="16" fill="#f6c36b"></rect></g>
+              </g>
+              <path d="M0 150 Q200 200 400 150 T800 150" stroke="#2a1a1a" stroke-width="1.5" fill="none"></path>
+              <g fill="#ffe2a0"><circle class="tw" cx="40" cy="160" r="4"></circle><circle class="tw" cx="120" cy="174" r="4"></circle><circle class="tw" cx="200" cy="176" r="4"></circle><circle class="tw" cx="280" cy="168" r="4"></circle><circle class="tw" cx="360" cy="155" r="4"></circle><circle class="tw" cx="440" cy="155" r="4"></circle><circle class="tw" cx="520" cy="168" r="4"></circle><circle class="tw" cx="600" cy="176" r="4"></circle><circle class="tw" cx="680" cy="174" r="4"></circle><circle class="tw" cx="760" cy="160" r="4"></circle></g>
+              <rect y="350" width="800" height="50" fill="url(#pCob)"></rect>
+              <g transform="translate(372 388)"><g class="bob"><use href="#pA"></use></g></g>
+              <g transform="translate(420 392)"><g class="bob" style="animation-delay: -.15s"><use href="#pB"></use></g></g>
+              <circle cx="395" cy="316" r="4.5" fill="#c99366"></circle>
+              <g class="near">
+                <use href="#lamp" x="80" y="400"></use><use href="#lamp" x="560" y="400"></use><use href="#vespa" x="300" y="400"></use>
+                <g transform="translate(760 400)"><rect x="-22" y="-30" width="44" height="30" fill="#8a5a3a"></rect><circle cx="-10" cy="-36" r="9" fill="#d8343f"></circle><circle cx="8" cy="-38" r="10" fill="#e8667a"></circle><circle cx="0" cy="-30" r="8" fill="#3f7a3a"></circle></g>
+                <use href="#lamp" x="880" y="400"></use><use href="#lamp" x="1360" y="400"></use><use href="#vespa" x="1100" y="400"></use>
+                <g transform="translate(1560 400)"><rect x="-22" y="-30" width="44" height="30" fill="#8a5a3a"></rect><circle cx="-10" cy="-36" r="9" fill="#d8343f"></circle><circle cx="8" cy="-38" r="10" fill="#e8667a"></circle><circle cx="0" cy="-30" r="8" fill="#3f7a3a"></circle></g>
+              </g>
+            </svg>
+          </div>
+
+          <div data-if="d3">
+            <svg role="img" aria-label="A candlelit dinner in a Roman trattoria, with St Peter's dome glowing through the window" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 400px; display: block">
+              <rect width="800" height="400" fill="#6a2f25"></rect>
+              <rect y="250" width="800" height="150" fill="#4a1f19"></rect><rect y="246" width="800" height="6" fill="#8a4a30"></rect>
+              <path d="M300 236 V112 a100 100 0 0 1 200 0 V236Z" fill="#141b46"></path>
+              <g transform="translate(400 236) scale(.55)" style="--stone: #f2c98a; --win: #ffe2a0"><circle cy="-120" r="150" fill="url(#gGlow)"></circle><use href="#dome"></use></g>
+              <g transform="translate(300 236) scale(.25)" style="--sk: #1c2247; --lit: #ffd28a"><use href="#skyline"></use></g>
+              <g fill="#fff"><circle class="tw" cx="340" cy="80" r="1.6"></circle><circle class="tw" cx="460" cy="70" r="1.4"></circle><circle class="tw" cx="420" cy="40" r="1.6"></circle></g>
+              <path d="M300 236 V112 a100 100 0 0 1 200 0 V236Z" fill="none" stroke="#e8c48a" stroke-width="8"></path><path d="M400 12 V236 M300 150 H500" stroke="#e8c48a" stroke-width="4"></path>
+              <g><rect x="60" y="90" width="90" height="66" fill="#d9b37a"></rect><rect x="66" y="96" width="78" height="54" fill="#9fc6e0"></rect><path d="M66 150 L96 118 L116 136 L130 124 L144 150Z" fill="#3f7a3a"></path><rect x="650" y="96" width="80" height="60" fill="#d9b37a"></rect><rect x="656" y="102" width="68" height="48" fill="#f1c27d"></rect><circle cx="690" cy="126" r="12" fill="#e36a4a"></circle></g>
+              <path d="M0 30 Q200 90 400 30 T800 30" fill="none" stroke="#2a120e" stroke-width="2"></path>
+              <g fill="#ffd28a"><circle class="tw" cx="60" cy="44" r="6"></circle><circle class="tw" cx="150" cy="60" r="6"></circle><circle class="tw" cx="250" cy="56" r="6"></circle><circle class="tw" cx="550" cy="56" r="6"></circle><circle class="tw" cx="650" cy="60" r="6"></circle><circle class="tw" cx="740" cy="44" r="6"></circle></g>
+              <g transform="translate(278 372)"><use href="#pAs"></use></g>
+              <g transform="translate(522 382)"><use href="#pBs"></use></g>
+              <path d="M180 270 H620 L640 400 H160Z" fill="url(#pChk)"></path>
+              <rect x="176" y="264" width="448" height="10" rx="2" fill="#efe6d6"></rect>
+              <rect x="394" y="220" width="12" height="46" rx="2" fill="#f4ede2"></rect>
+              <path class="fl" d="M400 196 Q408 208 400 218 Q392 208 400 196Z" fill="#ffc35a"></path>
+              <circle cx="400" cy="210" r="34" fill="url(#gGlow)"></circle>
+              <g transform="translate(560 270)"><path d="M-10 0 Q-16 -16 -10 -30 L-4 -56 L4 -56 L10 -30 Q16 -16 10 0Z" fill="#2f5a2a"></path><path d="M-12 -2 Q-16 -14 -12 -22 H12 Q16 -14 12 -2Z" fill="#d9b36a"></path><path d="M-12 -18 L12 -6 M-12 -8 L12 -18" stroke="#a8823e" stroke-width="1.2"></path><rect x="-3" y="-62" width="6" height="7" fill="#7a1f2a"></rect></g>
+              <g transform="translate(236 274)"><path d="M-22 -4 Q0 6 22 -4 L18 -14 H-18Z" fill="#b5844a"></path><ellipse cx="-8" cy="-14" rx="10" ry="5" fill="#e8c088"></ellipse><ellipse cx="8" cy="-15" rx="10" ry="5" fill="#dcae72"></ellipse></g>
+              <ellipse cx="330" cy="276" rx="46" ry="11" fill="#fff"></ellipse><ellipse cx="470" cy="276" rx="46" ry="11" fill="#fff"></ellipse>
+              <g><ellipse cx="330" cy="272" rx="28" ry="7" fill="#f2c95e"></ellipse><path d="M310 272 q10 -7 20 0 q10 7 20 0 M314 268 q8 -5 16 0" fill="none" stroke="#d6a33a" stroke-width="2.4"></path><g fill="#c0533e"><circle cx="322" cy="270" r="2"></circle><circle cx="338" cy="273" r="2"></circle></g><ellipse cx="470" cy="272" rx="28" ry="7" fill="#f2c95e"></ellipse><path d="M450 272 q10 -7 20 0 q10 7 20 0 M454 268 q8 -5 16 0" fill="none" stroke="#d6a33a" stroke-width="2.4"></path><g fill="#c0533e"><circle cx="462" cy="270" r="2"></circle><circle cx="478" cy="273" r="2"></circle></g></g>
+              <g stroke="#fff" stroke-width="2" fill="none" opacity=".65" stroke-linecap="round"><path class="st" d="M322 254 q-5 -8 0 -16 q5 -8 0 -16"></path><path class="st" style="animation-delay: -1.3s" d="M338 254 q-5 -8 0 -16 q5 -8 0 -16"></path><path class="st" style="animation-delay: -.6s" d="M462 254 q-5 -8 0 -16 q5 -8 0 -16"></path><path class="st" style="animation-delay: -1.9s" d="M478 254 q-5 -8 0 -16 q5 -8 0 -16"></path></g>
+              <g class="ckL"><path d="M354 214 h20 q0 22 -10 24 q-10 -2 -10 -24z" fill="#8e1b2c" stroke="#f4ede2" stroke-width="2"></path><line x1="364" y1="238" x2="364" y2="262" stroke="#f4ede2" stroke-width="2"></line><line x1="356" y1="263" x2="372" y2="263" stroke="#f4ede2" stroke-width="2"></line></g>
+              <g class="ckR"><path d="M426 214 h20 q0 22 -10 24 q-10 -2 -10 -24z" fill="#8e1b2c" stroke="#f4ede2" stroke-width="2"></path><line x1="436" y1="238" x2="436" y2="262" stroke="#f4ede2" stroke-width="2"></line><line x1="428" y1="263" x2="444" y2="263" stroke="#f4ede2" stroke-width="2"></line></g>
+              <g fill="#f6c36b"><g class="nt"><circle cx="110" cy="250" r="6"></circle><rect x="115" y="222" width="2.5" height="28"></rect></g><g class="nt" style="animation-delay: -1.5s"><circle cx="700" cy="240" r="6"></circle><rect x="705" y="212" width="2.5" height="28"></rect></g><g class="nt" style="animation-delay: -2.8s"><circle cx="140" cy="200" r="5"></circle><rect x="144" y="176" width="2.5" height="24"></rect></g></g>
+            </svg>
+          </div>
+
+          <div data-if="d4">
+            <svg role="img" aria-label="Midnight by the Tiber, with Castel Sant'Angelo, the bridge of angels and fireworks over St Peter's dome" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block">
+              <rect width="800" height="400" fill="url(#gNight)"></rect>
+              <g fill="#fff"><circle class="tw" cx="60" cy="40" r="1.4"></circle><circle class="tw" cx="180" cy="90" r="1.2"></circle><circle class="tw" cx="320" cy="30" r="1.5"></circle><circle class="tw" cx="470" cy="60" r="1.2"></circle><circle class="tw" cx="620" cy="28" r="1.4"></circle><circle class="tw" cx="740" cy="80" r="1.3"></circle></g>
+              <use class="fw" href="#fwk" x="520" y="70" stroke="#f6c36b"></use><use class="fw" href="#fwk" x="660" y="60" stroke="#ff6b8b" style="animation-delay: -.8s"></use><use class="fw" href="#fwk" x="420" y="50" stroke="#c9a7ff" style="animation-delay: -1.6s"></use><use class="fw" href="#fwk" x="740" y="120" stroke="#9fe3ff" style="animation-delay: -1.1s"></use>
+              <g transform="translate(600 250) scale(.8)" style="--stone: #f2c98a; --win: #ffe2a0"><circle cy="-130" r="170" fill="url(#gGlow)"></circle><use href="#dome"></use></g>
+              <g transform="translate(150 250)"><rect x="-90" y="-50" width="180" height="50" fill="#c98f5a"></rect><rect x="-70" y="-110" width="140" height="60" fill="#d9a066"></rect><path d="M-70 -110 h12 v-8 h12 v8 h12 v-8 h12 v8 h12 v-8 h12 v8 h12 v-8 h12 v8 h12 v-8 h12 v8 h8 v6 h-140z" fill="#d9a066"></path><rect x="-22" y="-150" width="44" height="40" fill="#c98f5a"></rect><path d="M-4 -150 l4 -18 l4 18z" fill="#f6dfb0"></path><path d="M-2 -166 l-10 -6 m12 6 l10 -6" stroke="#f6dfb0" stroke-width="2"></path><g fill="#ffd28a"><rect x="-50" y="-92" width="8" height="12"></rect><rect x="-20" y="-92" width="8" height="12"></rect><rect x="12" y="-92" width="8" height="12"></rect><rect x="42" y="-92" width="8" height="12"></rect><rect x="-6" y="-140" width="12" height="14"></rect></g></g>
+              <rect y="250" width="800" height="150" fill="url(#gRiver)"></rect>
+              <path d="M0 236 H800 V262 H0Z" fill="#cdb592"></path>
+              <g fill="#0f1740"><path d="M40 262 a40 26 0 0 1 80 0Z"></path><path d="M170 262 a40 26 0 0 1 80 0Z"></path><path d="M300 262 a40 26 0 0 1 80 0Z"></path><path d="M430 262 a40 26 0 0 1 80 0Z"></path><path d="M560 262 a40 26 0 0 1 80 0Z"></path><path d="M690 262 a40 26 0 0 1 80 0Z"></path></g>
+              <g fill="#e8d9bb"><path d="M140 236 v-14 h10 v14z M142 222 c0 -6 6 -6 6 0z M136 214 l9 -10 l9 10z"></path><path d="M270 236 v-14 h10 v14z M272 222 c0 -6 6 -6 6 0z M266 214 l9 -10 l9 10z"></path><path d="M400 236 v-14 h10 v14z M402 222 c0 -6 6 -6 6 0z M396 214 l9 -10 l9 10z"></path><path d="M530 236 v-14 h10 v14z M532 222 c0 -6 6 -6 6 0z M526 214 l9 -10 l9 10z"></path><path d="M660 236 v-14 h10 v14z M662 222 c0 -6 6 -6 6 0z M656 214 l9 -10 l9 10z"></path></g>
+              <g stroke-width="3" stroke-linecap="round" opacity=".7"><path class="tw" d="M600 290 v20 M604 320 v14" stroke="#ffd28a"></path><path class="tw" style="animation-delay: -1s" d="M150 290 v18 M146 316 v12" stroke="#ffbf7a"></path><path class="tw" style="animation-delay: -.5s" d="M520 296 v14" stroke="#ff9ab0"></path></g>
+              <rect y="352" width="800" height="48" fill="#a8946f"></rect><rect y="348" width="800" height="6" fill="#cbb48c"></rect>
+              <g transform="translate(384 392) rotate(4)"><use href="#pAs"></use></g>
+              <g transform="translate(424 396) rotate(-4)"><use href="#pBs"></use></g>
+              <use class="hr" href="#hrt" x="404" y="196" fill="#ff6b8b"></use>
+            </svg>
+          </div>
+
+          <div data-if="m1">
+            <svg role="img" aria-label="Riding a mint Vespa past the Colosseum at sunset" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block">
+              <rect width="800" height="400" fill="url(#gDusk)"></rect>
+              <circle cx="560" cy="250" r="110" fill="url(#gSun)"></circle>
+              <g class="drift"><use href="#colosseum" x="160" y="312"></use></g>
+              <g class="mid"><use href="#cypress" x="60" y="316"></use><use href="#cypress" x="90" y="318"></use><use href="#pine" x="300" y="318"></use><use href="#cypress" x="520" y="316"></use><use href="#pine" x="700" y="320"></use><use href="#cypress" x="860" y="316"></use><use href="#cypress" x="890" y="318"></use><use href="#pine" x="1100" y="318"></use><use href="#cypress" x="1320" y="316"></use><use href="#pine" x="1500" y="320"></use></g>
+              <rect y="316" width="800" height="84" fill="#4a3f48"></rect><rect y="312" width="800" height="6" fill="#c9a77e"></rect>
+              <g class="near"><path d="M0 360 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40 m40 0 h40" stroke="#f3e6cf" stroke-width="4"></path></g>
+              <g transform="translate(400 372)"><g class="bob">
+                <g transform="translate(-26 -8) scale(.9)"><use href="#pAs"></use></g>
+                <path class="flut" d="M-26 -114 C-46 -116 -60 -108 -76 -112 L-74 -104 C-58 -100 -44 -108 -26 -106Z" fill="#f3e3c3"></path>
+                <g transform="translate(20 -6) scale(.9)"><use href="#pBs"></use></g>
+                <use href="#vespa"></use>
+              </g></g>
+            </svg>
+          </div>
+
+          <div data-if="m2">
+            <svg role="img" aria-label="Sharing gelato in Piazza Navona beside the Fountain of the Four Rivers" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block">
+              <rect width="800" height="400" fill="url(#gBlue)"></rect>
+              <g style="--win: #ffd28a"><use href="#palazzo" x="-60" y="100" fill="#d08a5c"></use><use href="#palazzo" x="660" y="96" fill="#e0b46e"></use></g>
+              <g transform="translate(470 300)"><rect x="-120" y="-120" width="240" height="120" fill="#e8d7b8"></rect><rect x="-150" y="-180" width="50" height="180" fill="#e2cfac"></rect><rect x="100" y="-180" width="50" height="180" fill="#e2cfac"></rect><path d="M-152 -180 Q-125 -214 -98 -180Z" fill="#8c8f8a"></path><path d="M98 -180 Q125 -214 152 -180Z" fill="#8c8f8a"></path><rect x="-60" y="-170" width="120" height="50" fill="#e2cfac"></rect><path d="M-56 -170 C-56 -230 56 -230 56 -170Z" fill="#9aa3ab"></path><rect x="-6" y="-246" width="12" height="16" fill="#e2cfac"></rect><g fill="#ffd28a" opacity=".85"><rect x="-136" y="-150" width="22" height="30" rx="11"></rect><rect x="114" y="-150" width="22" height="30" rx="11"></rect><rect x="-80" y="-96" width="24" height="40" rx="12"></rect><rect x="-12" y="-100" width="24" height="44" rx="12"></rect><rect x="56" y="-96" width="24" height="40" rx="12"></rect></g><path d="M-80 -120 L0 -150 L80 -120Z" fill="#e8d7b8"></path></g>
+              <g transform="translate(220 320)"><path d="M-90 0 Q-80 -40 -40 -50 Q0 -70 40 -50 Q80 -40 90 0Z" fill="#cfc2a5"></path><path d="M-6 -60 L-4 -230 L0 -240 L4 -230 L6 -60Z" fill="#d7c39d"></path><rect x="-12" y="-66" width="24" height="12" fill="#bfae8a"></rect><g stroke="#fff" stroke-width="3" fill="none" opacity=".85" stroke-linecap="round"><path class="flow" d="M-50 -40 Q-70 -20 -76 0"></path><path class="flow" d="M50 -40 Q70 -20 76 0"></path><path class="flow" d="M-10 -50 Q-20 -24 -24 0"></path></g><ellipse cx="0" cy="4" rx="120" ry="12" fill="url(#gWater)"></ellipse></g>
+              <rect y="330" width="800" height="70" fill="#8c7b6a"></rect><path d="M0 330 H800" stroke="#a8977f" stroke-width="3"></path>
+              <g transform="translate(640 376)"><rect x="-50" y="-60" width="100" height="56" rx="6" fill="#8fd3bf"></rect><rect x="-50" y="-60" width="100" height="10" fill="#f4f1ea"></rect><circle cx="-30" cy="-2" r="10" fill="#2a2a2a"></circle><circle cx="30" cy="-2" r="10" fill="#2a2a2a"></circle><g><ellipse cx="-28" cy="-62" rx="10" ry="5" fill="#c9e7a8"></ellipse><ellipse cx="-6" cy="-62" rx="10" ry="5" fill="#f4e3c9"></ellipse><ellipse cx="16" cy="-62" rx="10" ry="5" fill="#f2a4b8"></ellipse><ellipse cx="36" cy="-62" rx="8" ry="4" fill="#8a5a3a"></ellipse></g><rect x="-2" y="-150" width="4" height="90" fill="#6a6a6a"></rect><path d="M-70 -140 Q0 -176 70 -140Z" fill="#e3546f"></path><path d="M-42 -152 Q-30 -160 -16 -164 L-6 -142 L-30 -142Z M16 -164 Q30 -160 42 -152 L30 -142 L6 -142Z" fill="#f4f1ea"></path></g>
+              <g fill="#8a8a96"><g class="hop"><ellipse cx="120" cy="372" rx="9" ry="6"></ellipse><circle cx="128" cy="365" r="4"></circle></g><g class="hop" style="animation-delay: -.4s"><ellipse cx="150" cy="378" rx="8" ry="5"></ellipse><circle cx="157" cy="372" r="3.5"></circle></g></g>
+              <g transform="translate(372 390)"><g class="sway"><use href="#pAs"></use></g></g>
+              <g transform="translate(428 394)"><g class="sway" style="animation-delay: -2s"><use href="#pBs"></use></g></g>
+              <g transform="translate(393 316)"><path d="M-6 0 L0 18 L6 0Z" fill="#d9a35a"></path><circle cx="0" cy="-3" r="7" fill="#b7dd8f"></circle></g>
+              <g transform="translate(404 307)"><path d="M-6 0 L0 18 L6 0Z" fill="#d9a35a"></path><circle cx="0" cy="-3" r="7" fill="#f4ecd8"></circle><circle cx="-2" cy="-5" r="1.2" fill="#3a2418"></circle><circle cx="2" cy="-2" r="1.2" fill="#3a2418"></circle></g>
+            </svg>
+          </div>
+
+          <div data-if="m3">
+            <svg role="img" aria-label="An open-air cinema in a Roman piazza, sharing popcorn under the stars" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block">
+              <rect width="800" height="400" fill="url(#gNight)"></rect>
+              <g fill="#fff"><circle class="tw" cx="560" cy="30" r="1.4"></circle><circle class="tw" cx="660" cy="60" r="1.2"></circle><circle class="tw" cx="740" cy="24" r="1.5"></circle><circle class="tw" cx="480" cy="50" r="1.2"></circle></g>
+              <circle cx="700" cy="70" r="22" fill="#f5ecd2"></circle>
+              <rect x="40" y="40" width="440" height="260" fill="#9a7458"></rect>
+              <g fill="#8a654b"><rect x="40" y="80" width="440" height="3"></rect><rect x="40" y="140" width="440" height="3"></rect><rect x="40" y="200" width="440" height="3"></rect><rect x="40" y="260" width="440" height="3"></rect></g>
+              <g class="flick"><rect x="80" y="70" width="360" height="180" fill="#e6e6e2"></rect><rect x="80" y="200" width="360" height="50" fill="#9a9a96"></rect><circle cx="360" cy="110" r="22" fill="#fbfbf8"></circle><path d="M140 200 Q150 150 200 150 Q250 150 260 200Z" fill="#3a3a3a"></path><circle cx="190" cy="140" r="12" fill="#2a2a2a"></circle><circle cx="226" cy="138" r="12" fill="#2a2a2a"></circle><circle cx="176" cy="206" r="14" fill="#1f1f1f"></circle><circle cx="244" cy="206" r="14" fill="#1f1f1f"></circle><path d="M160 204 H262" stroke="#1f1f1f" stroke-width="6"></path></g>
+              <rect x="74" y="64" width="372" height="192" fill="none" stroke="#2a2420" stroke-width="6"></rect>
+              <path d="M800 120 L440 70 L440 250 L800 160Z" fill="url(#gBeam)"></path>
+              <g fill="#fffbe6"><circle class="tw" cx="560" cy="130" r="1.4"></circle><circle class="tw" cx="640" cy="140" r="1.2"></circle><circle class="tw" cx="520" cy="170" r="1.4"></circle><circle class="tw" cx="700" cy="142" r="1.1"></circle></g>
+              <path d="M0 26 Q200 70 400 26 T800 26" fill="none" stroke="#120c1a" stroke-width="1.5"></path>
+              <g fill="#ffd28a"><circle class="tw" cx="50" cy="38" r="4"></circle><circle class="tw" cx="150" cy="50" r="4"></circle><circle class="tw" cx="250" cy="46" r="4"></circle><circle class="tw" cx="550" cy="46" r="4"></circle><circle class="tw" cx="650" cy="50" r="4"></circle><circle class="tw" cx="750" cy="38" r="4"></circle></g>
+              <rect y="300" width="800" height="100" fill="url(#pCob)"></rect>
+              <g fill="#151023"><circle cx="110" cy="288" r="13"></circle><rect x="96" y="298" width="28" height="30" rx="8"></rect><circle cx="170" cy="292" r="12"></circle><rect x="157" y="302" width="26" height="28" rx="8"></rect><circle cx="300" cy="290" r="13"></circle><rect x="286" y="300" width="28" height="30" rx="8"></rect><circle cx="360" cy="294" r="12"></circle><rect x="347" y="304" width="26" height="26" rx="8"></rect></g>
+              <g transform="translate(540 392) rotate(-5)"><use href="#pAs"></use></g>
+              <g transform="translate(608 398) rotate(-3)"><use href="#pBs"></use></g>
+              <g fill="#6b3a24"><rect x="508" y="300" width="64" height="8" rx="3"></rect><rect x="578" y="304" width="64" height="8" rx="3"></rect><rect x="512" y="308" width="6" height="90"></rect><rect x="562" y="308" width="6" height="90"></rect><rect x="582" y="312" width="6" height="86"></rect><rect x="632" y="312" width="6" height="86"></rect></g>
+              <g transform="translate(574 300)"><path d="M-16 -32 L16 -32 L12 0 L-12 0Z" fill="#f4f1ea"></path><path d="M-10 -32 L-8 0 M0 -32 V0 M10 -32 L8 0" stroke="#d8343f" stroke-width="4"></path><g fill="#fff3c2"><circle cx="-10" cy="-34" r="5"></circle><circle cx="0" cy="-38" r="6"></circle><circle cx="10" cy="-34" r="5"></circle><circle class="hop" cx="4" cy="-46" r="3"></circle></g></g>
+            </svg>
+          </div>
+
+          <div data-if="m4">
+            <svg role="img" aria-label="Sitting together on the Spanish Steps after midnight" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block">
+              <rect width="800" height="400" fill="url(#gNight)"></rect>
+              <g fill="#fff"><circle class="tw" cx="80" cy="50" r="1.4"></circle><circle class="tw" cx="200" cy="30" r="1.2"></circle><circle class="tw" cx="600" cy="40" r="1.5"></circle><circle class="tw" cx="720" cy="70" r="1.2"></circle><circle class="tw" cx="660" cy="20" r="1.4"></circle></g>
+              <circle cx="120" cy="80" r="26" fill="#f5ecd2"></circle>
+              <g style="--win: #ffd28a"><use href="#palazzo" x="-60" y="140" fill="#9a6a52"></use><use href="#palazzo" x="680" y="150" fill="#a8764e"></use></g>
+              <g transform="translate(400 420)" style="--stone: #f4d29a; --win: #ffe2a0"><circle cy="-330" r="140" fill="url(#gGlow)"></circle><use href="#steps"></use></g>
+              <g transform="translate(400 372)"><rect x="-90" y="0" width="180" height="20" fill="#dfc7a0"></rect><rect x="-120" y="20" width="240" height="20" fill="#d6bb92"></rect></g>
+              <g transform="translate(378 384)"><use href="#pAs"></use></g>
+              <g transform="translate(424 388)"><use href="#pBs"></use></g>
+              <rect x="300" y="352" width="200" height="48" fill="#e6cfa8"></rect><rect x="300" y="352" width="200" height="4" fill="#f4e4c6"></rect>
+              <use class="hr" href="#hrt" x="401" y="186" fill="#ff6b8b"></use>
+              <use class="hr" href="#hrt" x="360" y="200" fill="#ff9ab0" style="animation-delay: -1.6s"></use>
+            </svg>
+          </div>
+
+          <div data-if="s1">
+            <svg role="img" aria-label="Meeting at the bottom of the Spanish Steps at golden hour" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block">
+              <rect width="800" height="400" fill="url(#gDusk)"></rect>
+              <circle cx="150" cy="120" r="100" fill="url(#gSun)"></circle>
+              <g fill="#2a1a3a"><g class="fly"><path d="M700 80 q6 -6 12 0 q6 -6 12 0" stroke="#2a1a3a" stroke-width="2" fill="none"></path><path d="M740 100 q5 -5 10 0 q5 -5 10 0" stroke="#2a1a3a" stroke-width="2" fill="none"></path></g></g>
+              <g style="--win: #ffd28a"><use href="#palazzo" x="-80" y="120" fill="#d98d6a"></use><use href="#palazzo" x="720" y="110" fill="#e0b46e"></use></g>
+              <g transform="translate(400 400)" style="--stone: #f2d2a8"><use href="#steps"></use></g>
+              <g transform="translate(400 392)"><path d="M-70 0 Q0 18 70 0 L58 -16 L-58 -16Z" fill="#cdbd9e"></path><path d="M-40 -16 Q0 -30 40 -16" stroke="#fff" stroke-width="3" fill="none" class="flow"></path></g>
+              <g transform="translate(330 396)"><g class="bob"><use href="#pA"></use></g></g>
+              <g transform="translate(470 398)"><g class="bob" style="animation-delay: -.15s"><use href="#pB"></use></g></g>
+            </svg>
+          </div>
+
+          <div data-if="s2">
+            <svg role="img" aria-label="Walking under the umbrella pines on the hill above Rome at blue hour, with fireflies" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block">
+              <rect width="800" height="400" fill="url(#gBlue)"></rect>
+              <g transform="translate(0 300)" style="--sk: #2b3466; --lit: #ffd28a"><use href="#skyline"></use></g>
+              <g transform="translate(420 290) scale(.5)" style="--stone: #c9b8a6; --win: #ffe2a0"><use href="#dome"></use></g>
+              <g class="far"><use href="#pine" x="80" y="320"></use><use href="#pine" x="330" y="322"></use><use href="#pine" x="600" y="318"></use><use href="#pine" x="880" y="320"></use><use href="#pine" x="1130" y="322"></use><use href="#pine" x="1400" y="318"></use></g>
+              <rect y="318" width="800" height="82" fill="#6b5a4e"></rect>
+              <g class="near"><g fill="#e4d4b6"><rect y="300" width="1600" height="8"></rect><rect y="338" width="1600" height="6"></rect></g><path d="M10 308 v30 M40 308 v30 M70 308 v30 M100 308 v30 M130 308 v30 M160 308 v30 M190 308 v30 M220 308 v30 M250 308 v30 M280 308 v30 M310 308 v30 M340 308 v30 M370 308 v30 M400 308 v30 M430 308 v30 M460 308 v30 M490 308 v30 M520 308 v30 M550 308 v30 M580 308 v30 M610 308 v30 M640 308 v30 M670 308 v30 M700 308 v30 M730 308 v30 M760 308 v30 M790 308 v30 M820 308 v30 M850 308 v30 M880 308 v30 M910 308 v30 M940 308 v30 M970 308 v30 M1000 308 v30 M1030 308 v30 M1060 308 v30 M1090 308 v30 M1120 308 v30 M1150 308 v30 M1180 308 v30 M1210 308 v30 M1240 308 v30 M1270 308 v30 M1300 308 v30 M1330 308 v30 M1360 308 v30 M1390 308 v30 M1420 308 v30 M1450 308 v30 M1480 308 v30 M1510 308 v30 M1540 308 v30 M1570 308 v30" stroke="#d4c3a3" stroke-width="7"></path></g>
+              <rect y="344" width="800" height="56" fill="#8a7563"></rect>
+              <g transform="translate(374 392)"><g class="bob"><use href="#pA"></use></g></g>
+              <g transform="translate(422 396)"><g class="bob" style="animation-delay: -.15s"><use href="#pB"></use></g></g>
+              <circle cx="397" cy="320" r="4.5" fill="#c99366"></circle>
+              <g fill="#f8ff9c"><circle class="tw" cx="120" cy="220" r="2.6"></circle><circle class="tw" style="animation-delay: -.7s" cx="230" cy="260" r="2.2"></circle><circle class="tw" style="animation-delay: -1.3s" cx="540" cy="230" r="2.6"></circle><circle class="tw" style="animation-delay: -.4s" cx="650" cy="270" r="2.2"></circle><circle class="tw" style="animation-delay: -1.8s" cx="300" cy="200" r="2"></circle><circle class="tw" style="animation-delay: -1s" cx="720" cy="210" r="2.4"></circle></g>
+            </svg>
+          </div>
+
+          <div data-if="s3">
+            <svg role="img" aria-label="On a rooftop terrace above Rome at night with wine, a blanket and a shooting star" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block">
+              <rect width="800" height="400" fill="url(#gNight)"></rect>
+              <g fill="#fff"><circle class="tw" cx="60" cy="40" r="1.5"></circle><circle class="tw" cx="160" cy="80" r="1.2"></circle><circle class="tw" cx="260" cy="30" r="1.4"></circle><circle class="tw" cx="380" cy="64" r="1.2"></circle><circle class="tw" cx="500" cy="26" r="1.6"></circle><circle class="tw" cx="610" cy="74" r="1.2"></circle><circle class="tw" cx="720" cy="36" r="1.5"></circle><circle class="tw" cx="770" cy="110" r="1.2"></circle></g>
+              <path class="shoot" d="M640 50 l90 -40" stroke="url(#gShoot)" stroke-width="3" stroke-linecap="round"></path>
+              <g transform="translate(0 270)" style="--sk: #1e2450; --lit: #ffd28a"><use href="#skyline"></use></g>
+              <g transform="translate(560 262) scale(.6)" style="--stone: #f2c98a; --win: #ffe2a0"><circle cy="-130" r="160" fill="url(#gGlow)"></circle><use href="#dome"></use></g>
+              <g transform="translate(150 262) scale(.4)" style="--stone: #e0c39a; --win: #ffe2a0"><use href="#dome"></use></g>
+              <rect y="270" width="800" height="130" fill="url(#pTile)"></rect>
+              <rect y="262" width="800" height="14" fill="#d9b99a"></rect>
+              <path d="M0 196 Q200 240 400 196 T800 196" fill="none" stroke="#0d0a1a" stroke-width="1.5"></path>
+              <g fill="#ffd28a"><circle class="tw" cx="60" cy="208" r="4"></circle><circle class="tw" cx="160" cy="222" r="4"></circle><circle class="tw" cx="260" cy="218" r="4"></circle><circle class="tw" cx="540" cy="218" r="4"></circle><circle class="tw" cx="640" cy="222" r="4"></circle><circle class="tw" cx="740" cy="208" r="4"></circle></g>
+              <g transform="translate(110 360)"><path d="M-26 0 L-20 -36 H20 L26 0Z" fill="#b25a3c"></path><rect x="-3" y="-80" width="6" height="44" fill="#5a3a26"></rect><circle cx="0" cy="-96" r="30" fill="#2f5a2a"></circle><g fill="#f4d04a"><circle cx="-12" cy="-102" r="4"></circle><circle cx="10" cy="-90" r="4"></circle><circle cx="6" cy="-110" r="4"></circle><circle cx="-14" cy="-86" r="4"></circle></g></g>
+              <g transform="translate(690 360)"><path d="M0 0 L-20 -70 M0 0 L20 -70 M0 0 V-70" stroke="#2a2a30" stroke-width="3"></path><rect x="-34" y="-92" width="60" height="14" rx="6" fill="#c9a86a" transform="rotate(-24 0 -85)"></rect></g>
+              <g transform="translate(376 376)"><use href="#pAs"></use></g>
+              <g transform="translate(424 380)"><use href="#pBs"></use></g>
+              <path d="M260 330 Q400 316 540 330 L560 400 H240Z" fill="url(#pPlaid)"></path>
+              <g transform="translate(470 330)"><path d="M-8 0 Q-12 -14 -8 -24 L-3 -46 L3 -46 L8 -24 Q12 -14 8 0Z" fill="#3a1a2a"></path><rect x="-2.5" y="-52" width="5" height="7" fill="#c9a86a"></rect></g>
+              <g class="ckL"><path d="M340 300 h16 q0 18 -8 20 q-8 -2 -8 -20z" fill="#8e1b2c" stroke="#f4ede2" stroke-width="1.6"></path><line x1="348" y1="320" x2="348" y2="334" stroke="#f4ede2" stroke-width="1.6"></line></g>
+              <g class="ckR"><path d="M444 300 h16 q0 18 -8 20 q-8 -2 -8 -20z" fill="#8e1b2c" stroke="#f4ede2" stroke-width="1.6"></path><line x1="452" y1="320" x2="452" y2="334" stroke="#f4ede2" stroke-width="1.6"></line></g>
+            </svg>
+          </div>
+
+          <div data-if="s4">
+            <svg role="img" aria-label="Stars join into a heart over Rome while the two of you look up together" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block">
+              <rect width="800" height="400" fill="url(#gNight)"></rect>
+              <g fill="#fff"><circle class="tw" cx="70" cy="60" r="1.3"></circle><circle class="tw" cx="150" cy="140" r="1.1"></circle><circle class="tw" cx="640" cy="40" r="1.4"></circle><circle class="tw" cx="720" cy="150" r="1.2"></circle><circle class="tw" cx="100" cy="200" r="1.2"></circle><circle class="tw" cx="700" cy="220" r="1.1"></circle></g>
+              <path class="draw" d="M400 236 L330 170 Q290 128 316 92 Q346 56 386 80 L400 96 L414 80 Q454 56 484 92 Q510 128 470 170 Z" fill="none" stroke="#ffb3c4" stroke-width="1.6" opacity=".8"></path>
+              <g fill="#fff"><circle cx="400" cy="236" r="3.4"></circle><circle cx="330" cy="170" r="3"></circle><circle cx="316" cy="92" r="3.4"></circle><circle cx="386" cy="80" r="3"></circle><circle cx="400" cy="96" r="3.6"></circle><circle cx="414" cy="80" r="3"></circle><circle cx="484" cy="92" r="3.4"></circle><circle cx="470" cy="170" r="3"></circle><circle class="tw" cx="400" cy="236" r="7" fill="#ffe1ea" opacity=".5"></circle><circle class="tw" cx="400" cy="96" r="7" fill="#ffe1ea" opacity=".5"></circle></g>
+              <g transform="translate(60 330) scale(.42)"><use href="#colosseumN"></use></g>
+              <g transform="translate(0 330)" style="--sk: #141a3d; --lit: #ffd28a"><use href="#skyline"></use></g>
+              <g transform="translate(660 326) scale(.5)" style="--stone: #f2c98a; --win: #ffe2a0"><circle cy="-130" r="150" fill="url(#gGlow)"></circle><use href="#dome"></use></g>
+              <rect y="330" width="800" height="70" fill="#1a1430"></rect>
+              <g transform="translate(380 396)"><use href="#pAs"></use></g>
+              <g transform="translate(424 400)"><use href="#pBs"></use></g>
+              <use class="hr" href="#hrt" x="402" y="200" fill="#ff6b8b"></use>
+            </svg>
+          </div>
+
+          <p style="position: absolute; left: 16px; top: 14px; margin: 0; padding: 6px 12px; border-radius: 14px; background: rgba(18,15,46,.6); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #fdf2f5"><span data-t="partner"></span> &amp; <span data-t="me"></span></p>
+          <p style="position: absolute; right: 16px; top: 14px; margin: 0; padding: 6px 12px; border-radius: 14px; background: rgba(18,15,46,.6); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #f6c36b"><span data-t="placeName"></span></p>
+        </div>
+        <div aria-live="polite" style="display: flex; flex-direction: column; gap: 8px; align-items: center; min-height: 140px">
+          <p style="margin: 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #ff9ab0"><span data-t="sceneCount"></span></p>
+          <h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(28px, 4.5vw, 40px)"><span data-t="sceneTitle"></span></h2>
+          <p style="margin: 0; max-width: 580px; font-size: 17px; line-height: 1.6; color: #e9dcf0"><span data-t="sceneLine"></span></p>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <span id="L-dots" style="display:contents"></span>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+          <button data-click="nextScene" style="min-width: 160px; height: 48px; padding: 0 24px; border-radius: 24px; border: none; cursor: pointer; background: #ff6b8b; color: #1a0f24; font: 600 16px Inter, sans-serif"><span data-t="nextLabel"></span></button>
+          <button data-click="endStory" style="height: 48px; padding: 0 20px; border-radius: 24px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fdf2f5; cursor: pointer; font: 500 15px Inter, sans-serif">Skip to the end</button>
+        </div>
+      </div>
+    </div>
+
+    <div data-if="isDone">
+      <div class="enter" style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 40px 28px; border-radius: 28px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16)">
+        <svg class="beat" width="64" height="64" viewBox="0 0 24 24" fill="#ff6b8b" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.9 0 6.1 4.2 4.6 7.7C19.5 16.4 12 21 12 21z"></path></svg>
+        <p style="margin: 0; font-size: 14px; letter-spacing: .28em; text-transform: uppercase; color: #f6c36b">It's official</p>
+        <h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(34px, 5.5vw, 52px)"><span data-t="chosenTitle"></span>, <span data-t="chosenWhen"></span></h2>
+        <p style="margin: 0; max-width: 500px; font-size: 17px; line-height: 1.6; color: #e9dcf0"><span data-t="doneLine"></span> Dress up a little, I'll send the call link. Counting down the hours until I see your face.</p>
+        <p style="margin: 0; font-family: 'DM Serif Display', serif; font-style: italic; font-size: 24px; color: #ff9ab0">Ti amo, <span data-t="me"></span></p>
+        <button data-click="restart" style="height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fdf2f5; cursor: pointer; font: 500 14px Inter, sans-serif">Play it again</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+class DCLogic { constructor(p){ this.props = p || {}; } setState(o){ Object.assign(this.state, o); render(); } }
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { stage: 'intro', music: false, noTries: 0, noX: 0, noY: 0, idea: 0, when: 0, confetti: false, scene: 0 };
+    var rnd = function (seed) { var x = Math.sin(seed) * 10000; return x - Math.floor(x); };
+    this.stars = []; for (var i = 0; i < 40; i++) { var z = 1 + rnd(i * 3) * 2; this.stars.push({ style: 'left:' + (rnd(i) * 100).toFixed(1) + '%;top:' + (rnd(i + 99) * 70).toFixed(1) + '%;width:' + z + 'px;height:' + z + 'px;animation-duration:' + (2 + rnd(i + 7) * 3).toFixed(1) + 's;animation-delay:' + (rnd(i + 5) * 3).toFixed(1) + 's' }); }
+    this.hearts = []; for (var j = 0; j < 18; j++) { var w = 14 + rnd(j + 40) * 26; this.hearts.push({ style: 'left:' + (rnd(j + 20) * 100).toFixed(1) + '%;width:' + w.toFixed(0) + 'px;height:' + w.toFixed(0) + 'px;opacity:.7;animation-duration:' + (9 + rnd(j + 60) * 9).toFixed(1) + 's;animation-delay:-' + (rnd(j + 80) * 14).toFixed(1) + 's' }); }
+    var cols = ['#ff6b8b', '#f6c36b', '#ffffff', '#c9a7ff', '#ff9ab0'];
+    this.confetti = []; for (var k = 0; k < 44; k++) { this.confetti.push({ style: 'left:' + (rnd(k + 200) * 100).toFixed(1) + '%;width:8px;height:14px;border-radius:2px;background:' + cols[k % 5] + ';animation-delay:' + (rnd(k + 300) * 1.2).toFixed(2) + 's' }); }
+  }
+  reduced() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  audio() { if (!this.ctx) { var A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ctx = new A(); } if (this.ctx.state === 'suspended') this.ctx.resume(); return this.ctx; }
+  tone(f, start, dur, vol, type) {
+    var c = this.audio(); if (!c) return;
+    var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + start;
+    o.type = type || 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || 0.12, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  chime() { var n = [523.25, 659.25, 783.99, 1046.5]; for (var i = 0; i < n.length; i++) this.tone(n[i], i * 0.14, 1.2, 0.12, 'triangle'); }
+  fanfare() { var n = [783.99, 987.77, 1174.66, 1567.98, 1318.51, 1567.98]; for (var i = 0; i < n.length; i++) this.tone(n[i], i * 0.11, 0.9, 0.1, 'triangle'); for (var j = 0; j < 10; j++) this.tone(2000 + Math.random() * 2500, 0.6 + j * 0.07, 0.25, 0.03, 'sine'); }
+  boop() { this.tone(220, 0, 0.18, 0.08, 'square'); }
+  themes() {
+    var C = [261.63, 329.63, 392], G = [196, 246.94, 293.66], Am = [220, 261.63, 329.63], F = [174.61, 220, 261.63], Dm = [146.83, 174.61, 220], E = [164.81, 207.65, 246.94];
+    return {
+      intro: { bpm: 120, beats: 4, style: 'roll', chords: [C, Am, F, G], melody: [[]], cv: 0.05, mv: 0, bv: 0.06 },
+      dinner: { bpm: 100, beats: 3, style: 'waltz', chords: [Am, Dm, G, C, F, Dm, E, Am],
+        melody: [[659.25, 0, 698.46, 659.25, 587.33, 523.25], [587.33, 0, 659.25, 587.33, 523.25, 493.88], [493.88, 523.25, 587.33, 0, 783.99, 0], [659.25, 0, 0, 523.25, 0, 0], [698.46, 0, 659.25, 587.33, 523.25, 587.33], [587.33, 0, 523.25, 493.88, 440, 493.88], [493.88, 0, 659.25, 0, 830.61, 0], [880, 0, 0, 0, 0, 0]],
+        cv: 0.04, mv: 0.06, bv: 0.08 },
+      movie: { bpm: 140, beats: 2, style: 'jig', chords: [Am, E, Am, E, Dm, Am, E, Am],
+        melody: [[659.25, 0, 659.25, 880, 0, 659.25], [659.25, 0, 830.61, 987.77, 0, 830.61], [880, 0, 987.77, 1046.5, 987.77, 880], [830.61, 0, 659.25, 493.88, 0, 0], [587.33, 0, 698.46, 880, 0, 698.46], [659.25, 0, 880, 1046.5, 0, 880], [987.77, 0, 830.61, 659.25, 0, 493.88], [440, 0, 0, 440, 0, 0]],
+        cv: 0.035, mv: 0.055, bv: 0.07 },
+      stars: { bpm: 56, beats: 4, style: 'arp', chords: [[174.61, 220, 261.63, 329.63], [164.81, 196, 246.94, 293.66], [146.83, 174.61, 220, 261.63], [130.81, 164.81, 196, 246.94]],
+        melody: [[880, 0, 0, 0], [0, 0, 783.99, 0], [698.46, 0, 0, 659.25], [0, 523.25, 0, 0]], cv: 0.035, mv: 0.05, bv: 0.05 }
+    };
+  }
+  startMusic(name) {
+    this.stopMusic();
+    var self = this, t = this.themes()[name || 'intro'], beat = 60 / t.bpm, bar = 0, len = beat * t.beats;
+    var play = function () {
+      var ch = t.chords[bar % t.chords.length], mel = t.melody[bar % t.melody.length], i, b;
+      self.tone(ch[0] / 2, 0, len * 0.9, t.bv, 'sine');
+      if (t.style === 'waltz') { for (b = 1; b < 3; b++) for (i = 0; i < ch.length; i++) self.tone(ch[i], b * beat, beat * 0.8, t.cv, 'triangle'); }
+      else if (t.style === 'jig') { self.tone(ch[0] / 2, len / 2, len * 0.45, t.bv, 'sine'); for (i = 0; i < ch.length; i++) { self.tone(ch[i], len * 2 / 6, len / 6, t.cv, 'triangle'); self.tone(ch[i], len * 5 / 6, len / 6, t.cv, 'triangle'); } }
+      else if (t.style === 'arp') { for (i = 0; i < 8; i++) self.tone(ch[i % ch.length] * (i > 3 ? 2 : 1), i * beat / 2, beat * 1.6, t.cv, 'sine'); }
+      else { for (i = 0; i < ch.length; i++) self.tone(ch[i], i * 0.25, 1.6, t.cv, 'sine'); }
+      for (i = 0; i < mel.length; i++) if (mel[i]) {
+        var at = i * len / mel.length;
+        self.tone(mel[i], at, beat * 1.2, t.mv, t.style === 'arp' ? 'sine' : 'triangle');
+        self.tone(mel[i] * 1.004, at + 0.04, beat * 1.1, t.mv * 0.5, 'sine');
+      }
+      bar++;
+    };
+    play(); this.loop = setInterval(play, len * 1000);
+  }
+  stopMusic() { if (this.loop) clearInterval(this.loop); this.loop = null; }
+  stopStory() { if (this.storyTimer) clearInterval(this.storyTimer); this.storyTimer = null; }
+  runStory() { var self = this; this.stopStory(); if (!this.reduced()) this.storyTimer = setInterval(function () { self.advance(); }, 9000); }
+  advance() { if (this.state.scene < 3) { this.tone(1567.98, 0, 0.5, 0.04, 'sine'); this.setState({ scene: this.state.scene + 1 }); } else { this.finish(); } }
+  finish() { var self = this; this.stopStory(); this.fanfare(); this.setState({ stage: 'done', confetti: true }); setTimeout(function () { self.setState({ confetti: false }); }, 5000); }
+  componentWillUnmount() { this.stopMusic(); this.stopStory(); if (this.ctx) this.ctx.close(); }
+  renderVals() {
+    var self = this, s = this.state;
+    var ideas = [
+      { key: 'dinner', title: 'Candlelit dinner', desc: 'A coin at Trevi, a stroll through Trastevere and carbonara by candlelight.', story: 'Dinner in Rome', done: 'A corner table in Trastevere, carbonara for two.',
+        places: ['Trevi Fountain', 'Trastevere', 'Trattoria', 'Ponte Sant\'Angelo'],
+        scenes: [
+          ['Make a wish at Trevi', "They say one coin brings you back to Rome. I'm throwing two, one for each of us, because I'm never coming back here without you."],
+          ['Lost in Trastevere', 'Ivy on the walls, laundry over the lanes, a Vespa buzzing past. We take every wrong turn on purpose, just to make the walk last longer.'],
+          ['Our corner table', 'Candlelight, carbonara and a violin somewhere playing like it knows our story. You steal my last bite. I let you, like always.'],
+          ['Midnight by the Tiber', 'The dome glows across the river and the sky lights up for us. Every mile between us was worth this moment.']] },
+      { key: 'movie', title: 'Movie night', desc: 'A Vespa past the Colosseum, gelato in the piazza and a film under the open sky.', story: 'Movie night in Rome', done: 'Two seats under the stars, popcorn included.',
+        places: ['Colosseum', 'Piazza Navona', 'Cinema all\'aperto', 'Spanish Steps'],
+        scenes: [
+          ['A Vespa at sunset', "You hold on tight, the Colosseum turns gold and the whole city flies past. I'd ride circles around Rome forever with you behind me."],
+          ['Gelato in the piazza', "Pistachio for you, stracciatella for me, and one sneaky taste of each other's. The fountain is loud, but I only hear you laughing."],
+          ['Cinema under the stars', "A screen on an old stone wall, a black and white love story, and popcorn we forget to eat because I'm watching you instead."],
+          ['The steps after midnight', 'The film ends and the city goes quiet. We sit on the Spanish Steps and write a sequel of our own, starring us.']] },
+      { key: 'stars', title: 'Stargazing', desc: 'Golden hour on the Spanish Steps and a rooftop full of stars above the domes.', story: 'Stargazing over Rome', done: 'A rooftop, a blanket and every star in the Roman sky.',
+        places: ['Spanish Steps', 'Gianicolo Hill', 'Rooftop terrace', 'Above Rome'],
+        scenes: [
+          ['Golden hour on the steps', 'The steps glow pink and gold, and there you are, waving like I am the only person in Rome. Tonight, I am.'],
+          ['Under the umbrella pines', 'We climb the hill as the city turns blue. Fireflies blink between the pines, like the stars came down early to meet us.'],
+          ['A rooftop above the domes', 'A blanket, two glasses and all of Rome glittering below. Then a shooting star, and we both close our eyes.'],
+          ['Written in the stars', "You trace the stars and draw a heart across the sky. It's the same sky over both of us at home. That's how I know we're never really apart."]] }
+    ];
+    var whens = ['Tonight', 'This weekend', 'Our next free evening'];
+    var chosen = ideas[s.idea], scene = chosen.scenes[s.scene] || chosen.scenes[0], k = chosen.key;
+    var cardBase = 'text-align:left;padding:20px;border-radius:20px;cursor:pointer;color:#fdf2f5;font:inherit;min-height:120px;';
+    var chipBase = 'height:44px;padding:0 18px;border-radius:22px;cursor:pointer;font:500 15px Inter,sans-serif;';
+    var noShift = s.noTries ? 'transform:translate(' + s.noX + 'px,' + s.noY + 'px);' : '';
+    var noLabels = ['No', 'Are you sure?', 'Try again', 'Nice try', 'Not an option', 'Just say yes'];
+    return {
+      partner: this.props.partner ?? 'Shruti',
+      me: this.props.me ?? 'Anish',
+      stars: this.stars, hearts: this.hearts, confetti: this.confetti,
+      showConfetti: s.confetti,
+      isIntro: s.stage === 'intro', isAsk: s.stage === 'ask', isPlan: s.stage === 'plan', isStory: s.stage === 'story', isDone: s.stage === 'done',
+      musicOn: s.music, musicOff: !s.music, musicLabel: s.music ? 'Turn music off' : 'Turn music on',
+      toggleMusic: function () { if (s.music) { self.stopMusic(); self.setState({ music: false }); } else { self.audio(); self.startMusic(s.stage === 'story' || s.stage === 'done' ? k : 'intro'); self.setState({ music: true }); } },
+      open: function () { self.chime(); if (!s.music) { self.startMusic('intro'); } self.setState({ stage: 'ask', music: true }); },
+      dodge: function () {
+        self.boop();
+        var r = self.reduced() ? 0 : 1;
+        self.setState({ noTries: s.noTries + 1, noX: r * Math.round((Math.random() - 0.5) * 360), noY: r * Math.round((Math.random() - 0.5) * 160) });
+      },
+      noLabel: noLabels[Math.min(s.noTries, noLabels.length - 1)],
+      noStyle: 'min-width:120px;height:56px;padding:0 24px;border-radius:28px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fdf2f5;cursor:pointer;font:500 16px Inter,sans-serif;transition:transform .35s cubic-bezier(.2,.8,.2,1);' + noShift,
+      sayYes: function () { self.fanfare(); self.setState({ stage: 'plan', confetti: true }); setTimeout(function () { self.setState({ confetti: false }); }, 5000); },
+      ideas: ideas.map(function (it, idx) { var on = idx === s.idea; return { title: it.title, desc: it.desc, selected: on ? 'true' : 'false', cardStyle: cardBase + (on ? 'background:rgba(255,107,139,.22);border:2px solid #ff6b8b;' : 'background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.16);'), pick: function () { self.tone(880, 0, 0.3, 0.07, 'triangle'); self.setState({ idea: idx }); } }; }),
+      whens: whens.map(function (l, idx) { var on = idx === s.when; return { label: l, selected: on ? 'true' : 'false', chipStyle: chipBase + (on ? 'background:#fdf2f5;color:#1a0f24;border:1px solid #fdf2f5;' : 'background:transparent;color:#fdf2f5;border:1px solid rgba(255,255,255,.35);'), pick: function () { self.tone(1046.5, 0, 0.25, 0.06, 'triangle'); self.setState({ when: idx }); } }; }),
+      chosenTitle: chosen.story, chosenWhen: whens[s.when].toLowerCase(), doneLine: chosen.done,
+      storyName: chosen.story, placeName: chosen.places[s.scene] || '',
+      d1: k === 'dinner' && s.scene === 0, d2: k === 'dinner' && s.scene === 1, d3: k === 'dinner' && s.scene === 2, d4: k === 'dinner' && s.scene === 3,
+      m1: k === 'movie' && s.scene === 0, m2: k === 'movie' && s.scene === 1, m3: k === 'movie' && s.scene === 2, m4: k === 'movie' && s.scene === 3,
+      s1: k === 'stars' && s.scene === 0, s2: k === 'stars' && s.scene === 1, s3: k === 'stars' && s.scene === 2, s4: k === 'stars' && s.scene === 3,
+      sceneCount: 'Scene ' + (s.scene + 1) + ' of 4',
+      sceneTitle: scene[0], sceneLine: scene[1],
+      dots: [0, 1, 2, 3].map(function (n) { return { style: 'width:' + (n === s.scene ? 28 : 10) + 'px;height:10px;border-radius:5px;transition:width .4s;background:' + (n <= s.scene ? '#ff6b8b' : 'rgba(255,255,255,.25)') + ';' }; }),
+      nextLabel: s.scene < 3 ? 'Next scene' : 'See the ending',
+      nextScene: function () { self.advance(); if (s.scene < 3) self.runStory(); },
+      endStory: function () { self.finish(); },
+      confirm: function () { self.chime(); self.startMusic(k); self.setState({ stage: 'story', scene: 0, music: true, confetti: false }); self.runStory(); },
+      restart: function () { self.stopStory(); if (s.music) self.startMusic('intro'); self.setState({ stage: 'intro', scene: 0, noTries: 0, noX: 0, noY: 0, confetti: false }); }
+    };
+  }
+}
+
+var c = new Component({}); c.props = {};
+function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+var HP='<path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.9 0 6.1 4.2 4.6 7.7C19.5 16.4 12 21 12 21z"></path>';
+var V = {};
+function fill(id, html){ var e=document.getElementById('L-'+id); if(e && e.__h!==html){ e.innerHTML=html; e.__h=html; } }
+function render(){
+  var v = c.renderVals(); V = v;
+  document.querySelectorAll('[data-if]').forEach(function(e){ e.hidden = !v[e.dataset.if]; });
+  document.querySelectorAll('[data-t]').forEach(function(e){ e.textContent = v[e.dataset.t]; });
+  document.querySelectorAll('[data-style]').forEach(function(e){ e.style.cssText = v[e.dataset.style]; });
+  document.querySelectorAll('[data-aria]').forEach(function(e){ e.setAttribute('aria-label', v[e.dataset.aria]); });
+  fill('stars', v.stars.map(function(s){ return '<span class="star" style="'+s.style+'"></span>'; }).join(''));
+  fill('hearts', v.hearts.map(function(h){ return '<svg class="heart" style="'+h.style+'" viewBox="0 0 24 24" fill="#ff6b8b">'+HP+'</svg>'; }).join(''));
+  fill('confetti', v.showConfetti ? v.confetti.map(function(x){ return '<span class="bit" style="'+x.style+'"></span>'; }).join('') : '');
+  fill('ideas', v.ideas.map(function(i,n){ return '<button data-idea="'+n+'" aria-pressed="'+i.selected+'" style="'+i.cardStyle+'"><span style="display:block;font-family:\'DM Serif Display\',serif;font-size:22px;margin-bottom:6px">'+esc(i.title)+'</span><span style="display:block;font-size:14px;line-height:1.5;color:#d9c9e6">'+esc(i.desc)+'</span></button>'; }).join(''));
+  fill('whens', v.whens.map(function(w,n){ return '<button data-when="'+n+'" aria-pressed="'+w.selected+'" style="'+w.chipStyle+'">'+esc(w.label)+'</button>'; }).join(''));
+  fill('dots', v.dots.map(function(d){ return '<span style="'+d.style+'"></span>'; }).join(''));
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-click],[data-idea],[data-when],[data-hover]'); if(!b) return;
+  if(b.dataset.idea) return V.ideas[+b.dataset.idea].pick();
+  if(b.dataset.when) return V.whens[+b.dataset.when].pick();
+  V[b.dataset.click || b.dataset.hover]();
+});
+document.querySelectorAll('[data-hover]').forEach(function(b){ ['mouseenter','focus'].forEach(function(ev){ b.addEventListener(ev, function(){ V[b.dataset.hover](); }); }); });
+render();
+
+</script>
+</body>
+</html>
